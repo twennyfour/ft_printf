@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 00:37:03 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 00:52:53 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,9 @@ void	set_value(t_data *d, int *n)
 		{
 			d->format.minus = 1;
 			*n = -*n;
-			return ;
 		}
+		d->fmt++;
+		return ;
 	}
 	*n = 0;
 	while (ft_isdigit(*d->fmt))

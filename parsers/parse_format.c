@@ -6,12 +6,11 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 00:36:28 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 00:56:51 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <parsers.h>
-
 /*
 static void	print_format(t_format *format)
 {
@@ -23,7 +22,8 @@ static void	print_format(t_format *format)
 	printf("width -> %d\n", format->width);
 	printf("precision -> %d\n", format->precision);
 	printf("spec -> %c\n", format->spec);
-} */
+}
+*/
 
 int	parse_format(t_data *d)
 {
@@ -36,10 +36,7 @@ int	parse_format(t_data *d)
 	if (*d->fmt == '.')
 	{
 		d->fmt++;
-		if (!in(NUMBERS, *d->fmt) && *d->fmt != '*')
-			d->format.precision = 0;
-		else
-			set_value(d, &d->format.precision);
+		set_value(d, &d->format.precision);
 	}
 	set_specifier(d);
 	if (!d->format.spec)
