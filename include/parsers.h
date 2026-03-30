@@ -1,29 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*   parsers.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/30 01:35:34 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 01:46:40 by mleitao          ###   ########.fr       */
+/*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
+/*   Updated: 2026/03/30 19:13:07 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_PRINTF_H
-# define FT_PRINTF_H
+#ifndef PARSERS_H
+# define PARSERS_H
 
-/****************** REMOVE ******************/
-# include <stdio.h>
-/********************************************/
 # include <stdarg.h>
-# include <unistd.h>
+# include <stddef.h>
+# include <libft.h>
+# include <utils.h>
+# include <stdio.h>
+
+# define SPECIFIERS "cspdiuxX%"
+# define FLAGS "-0# +"
+# define NUMBERS "0123456789"
 
 typedef struct s_format
 {
 	int		minus;
 	int		zero;
-	int		dot;
 	int		hash;
 	int		plus;
 	int		space;
@@ -32,8 +35,16 @@ typedef struct s_format
 	char	spec;
 }			t_format;
 
-int			ft_printf(const star *format, ...);
+const char	*parse_format(const char *fmt, va_list args);
 
-const char	*parse_format(t_format *format, va_list args);
+void		reset_format(t_format *format);
+
+const char	*set_flags(const char *fmt, t_format *format);
+
+const char	*set_value(const char *fmt, int *n, va_list args);
+
+const char	*set_specifier(const char *fmt, t_format *format);
+
+void		resolve_flag_conflicts(t_format *format);
 
 #endif

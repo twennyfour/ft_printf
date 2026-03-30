@@ -2,41 +2,37 @@
 #         VARIABLES          #
 #============================#
 
-NAME			= libftprintf.a
+NAME				= libftprintf.a
 
-CC				= cc
-CFLAGS			= -Wall -Wextra -Werror -I. -I$(INCLUDE_DIR) -I$(LIBFT_DIR)
+CC					= cc
+CFLAGS				= -Wall -Wextra -Werror -I$(INCLUDE_DIR) -I$(LIBFT_DIR)
 
-INCLUDE_DIR		= include
+INCLUDE_DIR			= include
 
 #============================#
 #        DIRECTORIES         #
 #============================#
 
-FLAGS_DIR		= flags
-DISPATCHER_DIR	= dispatcher
-PARSER_DIR		= parser
-PRINTERS_DIR	= printers
-OBJ_DIR			= obj
-LIBFT_DIR		= libft
+PARSERS_DIR			= parsers
+UTILS_DIR			= utils
+OBJ_DIR				= obj
+LIBFT_DIR			= libft
 
 #============================#
 #        SOURCE FILES        #
 #============================#
 
-SRCS			= ft_printf.c \
-				  $(wildcard $(FLAGS_DIR)/*.c) \
-  				  $(wildcard $(DISPATCHER_DIR)/*.c) \
-				  $(wildcard $(PARSER_DIR)/*.c) \
-				  $(wildcard $(PRINTERS_DIR)/*.c) \
+SRCS				= ft_printf.c \
+					  $(wildcard $(PARSERS_DIR)/*.c) \
+					  $(wildcard $(UTILS_DIR)/*.c) \
 
-OBJS			= $(SRCS:%.c=$(OBJ_DIR)/%.o)
+OBJS				= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
 #============================#
 #           LIBFT            #
 #============================#
 
-LIBFT			= $(LIBFT_DIR)/libft.a
+LIBFT				= $(LIBFT_DIR)/libft.a
 
 #============================#
 #           RULES            #
