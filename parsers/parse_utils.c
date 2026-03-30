@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 19:31:11 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/30 23:19:18 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,23 +37,33 @@ const char	*set_flags(const char *fmt, t_format *format)
 	return (fmt);
 }
 
-const char	*set_value(const char *fmt, int *n, va_list args)
+const char	*set_value(const char *fmt, int *n, va_list args, t_format *format)
 {
 	if (*fmt == '*')
 	{
 		*n = va_arg(args, int);
-		return (++fmt);
+		if (*n < 0)
+		{
+			format->minus = 1;
+			*n = -*n;
+		}
+		return (fmt + 1);
 	}
-	*n = ft_atoi(fmt);
-	if (*n)
-		return (fmt + ft_strlen(ft_itoa(*n)));
+	*n = 0;
+	while (ft_isdigit(*fmt))
+	{
+		*n = *n * 10 + (*fmt - '0');
+		fmt++;
+	}
 	return (fmt);
 }
 
 const char	*set_specifier(const char *fmt, t_format *format)
 {
+	if (!in(SPECIFIERS, *fmt))
+		return (NULL);
 	format->spec = *fmt;
-	return (fmt);
+	return (fmt + 1);
 }
 
 void	resolve_flag_conflicts(t_format *format)

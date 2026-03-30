@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 19:13:07 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/30 23:11:01 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void		reset_format(t_format *format);
 
 const char	*set_flags(const char *fmt, t_format *format);
 
-const char	*set_value(const char *fmt, int *n, va_list args);
+const char	*set_value(const char *fmt, int *n, va_list args, t_format *format);
 
 const char	*set_specifier(const char *fmt, t_format *format);
 

@@ -6,37 +6,32 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 19:38:03 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/30 23:19:20 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ft_printf.h>
 
-static int	is_format_valid(const char *fmt)
-{
-	while (!in(SPECIFIERS, *(++fmt)))
-		;
-	if (in(SPECIFIERS, *fmt))
-		return (1);
-	return (0);
-}
-
 int	ft_printf(const char *fmt, ...)
 {
-	va_list	args;
-	int		count;
+	va_list		args;
+	int			count;
+	const char	*tmp;
 
 	count = 0;
 	va_start(args, fmt);
 	while (*fmt)
 	{
-		if (*fmt == '%' && is_format_valid(fmt))
+		if (*fmt == '%')
 		{
-			fmt = parse_format(++fmt, args);
-			continue ;
+			tmp = parse_format(fmt + 1, args);
+			if (tmp)
+			{
+				fmt = tmp;
+				continue ;
+			}
 		}
-		count += write(1, fmt, 1);
-		fmt++;
+		count += write(1, fmt++, 1);
 	}
 	va_end(args);
 	return (count);
