@@ -6,77 +6,77 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 23:19:18 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 00:37:03 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <parsers.h>
 
-void	reset_format(t_format *format)
+void	reset_format(t_data *d)
 {
-	ft_memset(format, 0, sizeof(t_format));
-	format->precision = -1;
+	ft_memset(&d->format, 0, sizeof(d->format));
+	d->format.precision = -1;
 }
 
-const char	*set_flags(const char *fmt, t_format *format)
+void	set_flags(t_data *d)
 {
-	while (in(FLAGS, *fmt))
+	char	flag;
+
+	while (in(FLAGS, *d->fmt))
 	{
-		if (*fmt == '-')
-			format->minus = 1;
-		else if (*fmt == '0')
-			format->zero = 1;
-		else if (*fmt == '#')
-			format->hash = 1;
-		else if (*fmt == ' ')
-			format->space = 1;
-		else if (*fmt == '+')
-			format->plus = 1;
-		fmt++;
+		flag = *d->fmt;
+		if (flag == '-')
+			d->format.minus = 1;
+		else if (flag == '0')
+			d->format.zero = 1;
+		else if (flag == '#')
+			d->format.hash = 1;
+		else if (flag == ' ')
+			d->format.space = 1;
+		else if (flag == '+')
+			d->format.plus = 1;
+		d->fmt++;
 	}
-	return (fmt);
 }
 
-const char	*set_value(const char *fmt, int *n, va_list args, t_format *format)
+void	set_value(t_data *d, int *n)
 {
-	if (*fmt == '*')
+	if (*d->fmt == '*')
 	{
-		*n = va_arg(args, int);
+		*n = va_arg(d->args, int);
 		if (*n < 0)
 		{
-			format->minus = 1;
+			d->format.minus = 1;
 			*n = -*n;
+			return ;
 		}
-		return (fmt + 1);
 	}
 	*n = 0;
-	while (ft_isdigit(*fmt))
+	while (ft_isdigit(*d->fmt))
 	{
-		*n = *n * 10 + (*fmt - '0');
-		fmt++;
+		*n = *n * 10 + (*d->fmt - '0');
+		d->fmt++;
 	}
-	return (fmt);
 }
 
-const char	*set_specifier(const char *fmt, t_format *format)
+void	set_specifier(t_data *d)
 {
-	if (!in(SPECIFIERS, *fmt))
-		return (NULL);
-	format->spec = *fmt;
-	return (fmt + 1);
+	if (!in(SPECIFIERS, *d->fmt))
+		return ;
+	d->format.spec = *d->fmt++;
 }
 
-void	resolve_flag_conflicts(t_format *format)
+void	resolve_flag_conflicts(t_data *d)
 {
-	if (format->minus)
-		format->zero = 0;
-	if (format->precision >= 0
-		&& (format->spec == 'd' || format->spec == 'i'
-			|| format->spec == 'u' || format->spec == 'x'
-			|| format->spec == 'X'))
-		format->zero = 0;
-	if (format->plus)
-		format->space = 0;
-	if (!(format->spec == 'x' || format->spec == 'X'))
-		format->hash = 0;
+	if (d->format.minus)
+		d->format.zero = 0;
+	if (d->format.precision >= 0
+		&& (d->format.spec == 'd' || d->format.spec == 'i'
+			|| d->format.spec == 'u' || d->format.spec == 'x'
+			|| d->format.spec == 'X'))
+		d->format.zero = 0;
+	if (d->format.plus)
+		d->format.space = 0;
+	if (!(d->format.spec == 'x' || d->format.spec == 'X'))
+		d->format.hash = 0;
 }

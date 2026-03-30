@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 23:11:01 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 00:09:05 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,16 +35,24 @@ typedef struct s_format
 	char	spec;
 }			t_format;
 
-const char	*parse_format(const char *fmt, va_list args);
+typedef struct s_data
+{
+	int			chars_written;
+	const char	*fmt;
+	va_list		args;
+	t_format	format;
+}	t_data;
 
-void		reset_format(t_format *format);
+int		parse_format(t_data *d);
 
-const char	*set_flags(const char *fmt, t_format *format);
+void	reset_format(t_data *d);
 
-const char	*set_value(const char *fmt, int *n, va_list args, t_format *format);
+void	set_flags(t_data *d);
 
-const char	*set_specifier(const char *fmt, t_format *format);
+void	set_value(t_data *d, int *n);
 
-void		resolve_flag_conflicts(t_format *format);
+void	set_specifier(t_data *d);
+
+void	resolve_flag_conflicts(t_data *d);
 
 #endif

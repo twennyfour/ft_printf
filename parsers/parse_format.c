@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 23:22:23 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 00:36:28 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,27 +23,30 @@ static void	print_format(t_format *format)
 	printf("width -> %d\n", format->width);
 	printf("precision -> %d\n", format->precision);
 	printf("spec -> %c\n", format->spec);
-}
-*/
+} */
 
-const char	*parse_format(const char *fmt, va_list args)
+int	parse_format(t_data *d)
 {
-	t_format	format;
+	const char	*start;
 
-	reset_format(&format);
-	fmt = set_flags(fmt, &format);
-	fmt = set_value(fmt, &format.width, args, &format);
-	if (*fmt == '.')
+	start = d->fmt++;
+	reset_format(d);
+	set_flags(d);
+	set_value(d, &d->format.width);
+	if (*d->fmt == '.')
 	{
-		fmt++;
-		if (!in(NUMBERS, *fmt) && *fmt != '*')
-			format.precision = 0;
+		d->fmt++;
+		if (!in(NUMBERS, *d->fmt) && *d->fmt != '*')
+			d->format.precision = 0;
 		else
-			fmt = set_value(fmt, &format.precision, args, &format);
+			set_value(d, &d->format.precision);
 	}
-	fmt = set_specifier(fmt, &format);
-	if (!fmt)
-		return (NULL);
-	resolve_flag_conflicts(&format);
-	return (fmt);
+	set_specifier(d);
+	if (!d->format.spec)
+	{
+		d->fmt = start;
+		return (0);
+	}
+	resolve_flag_conflicts(d);
+	return (1);
 }

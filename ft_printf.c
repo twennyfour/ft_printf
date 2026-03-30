@@ -6,33 +6,39 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 23:19:20 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 00:36:36 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ft_printf.h>
 
+static void	init_data(t_data *d, const char *fmt)
+{
+	d->fmt = fmt;
+	d->chars_written = 0;
+}
+
 int	ft_printf(const char *fmt, ...)
 {
-	va_list		args;
+	t_data		data;
 	int			count;
-	const char	*tmp;
 
 	count = 0;
-	va_start(args, fmt);
-	while (*fmt)
+	init_data(&data, fmt);
+	va_start(data.args, fmt);
+	while (*data.fmt)
 	{
-		if (*fmt == '%')
+		if (*data.fmt == '%')
 		{
-			tmp = parse_format(fmt + 1, args);
-			if (tmp)
+			if (parse_format(&data))
 			{
-				fmt = tmp;
+				//print_format(&data);
 				continue ;
 			}
 		}
-		count += write(1, fmt++, 1);
+		count += write(1, data.fmt++, 1);
 	}
-	va_end(args);
+	count += data.chars_written;
+	va_end(data.args);
 	return (count);
 }
