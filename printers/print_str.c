@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 17:23:22 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 22:41:15 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	print_str(t_data *d, char *str)
 	len = ft_strlen(str);
 	if (d->format.precision >= 0 && d->format.precision < len)
 		len = d->format.precision;
-	padding = calculate_padding(d, len);
+	padding = calculate_padding(d->format.width, len);
 	if (!d->format.minus)
 		d->chars_written += write_padding(' ', padding);
 	d->chars_written += write(1, str, len);

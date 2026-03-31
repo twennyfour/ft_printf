@@ -6,16 +6,16 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 02:18:31 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 22:40:45 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-int	calculate_padding(t_data *d, int value)
+int	calculate_padding(int width, int content_len)
 {
-	if (d->format.width > value)
-		return (d->format.width - value);
+	if (width > content_len)
+		return (width - content_len);
 	return (0);
 }
 
