@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 00:09:05 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 01:01:32 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,12 @@
 # define PARSERS_H
 
 # include <stdarg.h>
-# include <stddef.h>
 # include <libft.h>
 # include <utils.h>
 # include <stdio.h>
 
 # define SPECIFIERS "cspdiuxX%"
 # define FLAGS "-0# +"
-# define NUMBERS "0123456789"
 
 typedef struct s_format
 {
