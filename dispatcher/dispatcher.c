@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:30:26 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 02:13:57 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 02:28:20 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,6 @@ void	dispatch(t_data *d)
 		print_char(d);
 	if (spec == 's')
 		print_str(d);
+	if (spec == '%')
+		print_percent(d);
 }
