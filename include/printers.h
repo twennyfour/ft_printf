@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 17:23:32 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 23:11:13 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,23 @@
 # include <parser.h>
 # include <unistd.h>
 
+typedef struct s_num
+{
+	char	*num;
+	int		len;
+	int		is_negative;
+	char	sign;
+	char	*prefix;
+	int		prefix_len;
+	int		zeros;
+	int		spaces;
+}			t_numdata;
+
 void	print_char(t_data *d, char c);
 void	print_str(t_data *d, char *str);
-void	print_number(t_data *d);
+void	print_int(t_data *d, int n);
 
-int		calculate_padding(t_data *d, int value);
+int		calculate_padding(int width, int content_len);
 int		write_padding(char c, int n);
 
 #endif

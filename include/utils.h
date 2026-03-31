@@ -6,13 +6,15 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:39:02 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 18:39:26 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 23:43:21 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef UTILS_H
 # define UTILS_H
 
-int	in(char *s, char c);
+int		in(char *s, char c);
+
+char	*ltoa(long n);
 
 #endif
