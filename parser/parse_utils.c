@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 01:34:43 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 16:51:20 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,13 +71,10 @@ void	resolve_flag_conflicts(t_data *d)
 {
 	if (d->format.minus)
 		d->format.zero = 0;
-	if (d->format.precision >= 0
-		&& (d->format.spec == 'd' || d->format.spec == 'i'
-			|| d->format.spec == 'u' || d->format.spec == 'x'
-			|| d->format.spec == 'X'))
+	if (d->format.precision >= 0 && (in("diuxX", d->format.spec)))
 		d->format.zero = 0;
 	if (d->format.plus)
 		d->format.space = 0;
-	if (!(d->format.spec == 'x' || d->format.spec == 'X'))
+	if (!(in("xX", d->format.spec)))
 		d->format.hash = 0;
 }

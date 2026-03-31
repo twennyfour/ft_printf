@@ -6,19 +6,17 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 02:19:33 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 17:23:22 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-void	print_str(t_data *d)
+void	print_str(t_data *d, char *str)
 {
-	char	*str;
 	int		len;
 	int		padding;
 
-	str = va_arg(d->args, char *);
 	if (!str)
 		str = "(null)";
 	len = ft_strlen(str);
