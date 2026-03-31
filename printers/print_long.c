@@ -6,24 +6,20 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 23:44:23 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 23:57:32 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-static void	init_numdata(t_numdata *numdata, int n)
+static void	init_numdata(t_numdata *numdata, long n)
 {
-	long	nb;
-
 	ft_memset(numdata, 0, sizeof(t_numdata));
 	numdata->is_negative = (n < 0);
 	if (numdata->is_negative)
 	{
 		numdata->sign = '-';
-		nb = n;
-		nb = -nb;
-		numdata->num = ltoa(nb);
+		numdata->num = ltoa(-n);
 	}
 	else
 		numdata->num = ltoa(n);
@@ -54,7 +50,7 @@ static void	print_left(t_data *d, t_numdata *numdata)
 	d->chars_written += write_padding(' ', numdata->spaces);
 }
 
-void	print_int(t_data *d, int n)
+void	print_long(t_data *d, long n)
 {
 	t_numdata	numdata;
 

@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 23:11:13 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 23:56:37 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef struct s_num
 
 void	print_char(t_data *d, char c);
 void	print_str(t_data *d, char *str);
-void	print_int(t_data *d, int n);
+void	print_long(t_data *d, long n);
 
 int		calculate_padding(int width, int content_len);
 int		write_padding(char c, int n);
