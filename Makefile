@@ -27,8 +27,8 @@ LIBFT_DIR			= libft
 SRCS				= ft_printf.c \
 					  $(wildcard $(PARSER_DIR)/*.c) \
 					  $(wildcard $(UTILS_DIR)/*.c) \
-					  $(wildcard $(PRINTERS_DIR)/*.c) \
 					  $(wildcard $(DISPATCHER_DIR)/*.c) \
+					  $(wildcard $(PRINTERS_DIR)/*.c) \
 
 OBJS				= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
@@ -43,6 +43,8 @@ LIBFT				= $(LIBFT_DIR)/libft.a
 #============================#
 
 all: $(NAME)
+
+bonus: all
 
 $(NAME): $(LIBFT) $(OBJS)
 	cp $(LIBFT) $(NAME)
@@ -64,4 +66,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
