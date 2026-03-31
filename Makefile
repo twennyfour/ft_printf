@@ -13,7 +13,9 @@ INCLUDE_DIR			= include
 #        DIRECTORIES         #
 #============================#
 
-PARSERS_DIR			= parsers
+PARSER_DIR			= parser
+DISPATCHER_DIR		= dispatcher
+PRINTERS_DIR		= printers
 UTILS_DIR			= utils
 OBJ_DIR				= obj
 LIBFT_DIR			= libft
@@ -23,8 +25,10 @@ LIBFT_DIR			= libft
 #============================#
 
 SRCS				= ft_printf.c \
-					  $(wildcard $(PARSERS_DIR)/*.c) \
+					  $(wildcard $(PARSER_DIR)/*.c) \
 					  $(wildcard $(UTILS_DIR)/*.c) \
+					  $(wildcard $(PRINTERS_DIR)/*.c) \
+					  $(wildcard $(DISPATCHER_DIR)/*.c) \
 
 OBJS				= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 

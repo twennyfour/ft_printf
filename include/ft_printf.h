@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:35:34 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/30 23:41:12 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 01:54:10 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,9 @@
 /****************** REMOVE ******************/
 # include <stdio.h>
 /********************************************/
-# include <parsers.h>
+# include <parser.h>
+# include <dispatcher.h>
+# include <printers.h>
 
 int			ft_printf(const char *fmt, ...);
 

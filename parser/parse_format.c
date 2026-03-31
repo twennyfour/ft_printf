@@ -6,11 +6,11 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 00:56:51 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 02:11:02 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <parsers.h>
+#include <parser.h>
 /*
 static void	print_format(t_format *format)
 {
@@ -22,8 +22,7 @@ static void	print_format(t_format *format)
 	printf("width -> %d\n", format->width);
 	printf("precision -> %d\n", format->precision);
 	printf("spec -> %c\n", format->spec);
-}
-*/
+} */
 
 int	parse_format(t_data *d)
 {

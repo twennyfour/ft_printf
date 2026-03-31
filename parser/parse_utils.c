@@ -6,11 +6,11 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 00:52:53 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 01:34:43 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <parsers.h>
+#include <parser.h>
 
 void	reset_format(t_data *d)
 {

@@ -1,22 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsers.h                                          :+:      :+:    :+:   */
+/*   parser.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 01:01:32 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/03/31 01:59:34 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PARSERS_H
-# define PARSERS_H
+#ifndef PARSER_H
+# define PARSER_H
 
+/* REMOVE LATER */
+# include <stdio.h>
+/****************/
 # include <stdarg.h>
 # include <libft.h>
 # include <utils.h>
-# include <stdio.h>
 
 # define SPECIFIERS "cspdiuxX%"
 # define FLAGS "-0# +"
