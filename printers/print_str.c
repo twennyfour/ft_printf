@@ -6,11 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 21:56:00 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 23:42:34 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
+#include <utils.h>
 
 int	print_str(t_data *d, char *str)
 {

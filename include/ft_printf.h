@@ -6,17 +6,15 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:35:34 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 22:18:12 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 23:48:05 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-# include <parser.h>
-# include <dispatcher.h>
-# include <printers.h>
+# include <core.h>
 
-int			ft_printf(const char *fmt, ...);
+int	ft_printf(const char *fmt, ...);
 
 #endif

@@ -6,11 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:30:26 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 03:31:21 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 23:45:18 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <dispatcher.h>
+#include <printers.h>
 
 int	dispatch(t_data *d)
 {

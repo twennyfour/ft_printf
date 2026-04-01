@@ -6,17 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 22:13:06 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 00:02:17 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <parser.h>
-
-void	reset_format(t_data *d)
-{
-	ft_memset(&d->format, 0, sizeof(d->format));
-	d->format.precision = -1;
-}
+#include <utils.h>
 
 void	set_flags(t_data *d)
 {
@@ -39,23 +34,41 @@ void	set_flags(t_data *d)
 	}
 }
 
-void	set_value(t_data *d, int *n)
+void	set_width(t_data *d)
 {
 	if (*d->fmt == '*')
 	{
-		*n = va_arg(d->args, int);
-		if (*n < 0)
+		d->format.width = (long)va_arg(d->args, int);
+		if (d->format.width < 0)
 		{
 			d->format.minus = 1;
-			*n = -*n;
+			d->format.width = -d->format.width;
 		}
 		d->fmt++;
 		return ;
 	}
-	*n = 0;
+	d->format.width = 0;
 	while (ft_isdigit(*d->fmt))
 	{
-		*n = *n * 10 + (*d->fmt - '0');
+		d->format.width = d->format.width * 10 + (*d->fmt - '0');
+		d->fmt++;
+	}
+}
+
+void	set_precision(t_data *d)
+{
+	if (*d->fmt == '*')
+	{
+		d->format.precision = (long)va_arg(d->args, int);
+		if (d->format.precision < 0)
+			d->format.precision = -1;
+		d->fmt++;
+		return ;
+	}
+	d->format.precision = 0;
+	while (ft_isdigit(*d->fmt))
+	{
+		d->format.precision = d->format.precision * 10 + (*d->fmt - '0');
 		d->fmt++;
 	}
 }
@@ -67,7 +80,7 @@ int	set_specifier(t_data *d)
 	return (d->format.spec = *d->fmt++, 0);
 }
 
-void	resolve_flag_conflicts(t_data *d)
+void	normalize_format(t_data *d)
 {
 	if (d->format.minus)
 		d->format.zero = 0;

@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:39:02 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 22:06:01 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:40:14 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include <unistd.h>
 # include <libft.h>
+
+# define FD 1
 
 int		in(char *s, char c);
 

@@ -6,19 +6,24 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 21:51:12 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 00:56:51 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
+#include <utils.h>
 
 int	print_char(t_data *d, char c)
 {
+	int	chars_written;
+
 	if (c == '%')
 	{
-		if (write(1, "%", 1) != 1)
+		chars_written = writenchar(c, 1);
+		if (chars_written < 0)
 			return (-1);
-		return (++d->chars_written);
+		d->chars_written += chars_written;
+		return (0);
 	}
 	if (!d->format.minus)
 		if (pad(d, 1) < 0)

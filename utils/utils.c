@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:49:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 22:06:07 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:40:02 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	writenchar(char c, int n)
 	count = 0;
 	while (n--)
 	{
-		if (write(1, &c, 1) != 1)
+		if (write(FD, &c, 1) < 0)
 			return (-1);
 		count++;
 	}
@@ -36,10 +36,10 @@ int	writenchar(char c, int n)
 
 int	writestr(const char *s)
 {
-	return (write(1, s, ft_strlen(s)));
+	return (write(FD, s, ft_strlen(s)));
 }
 
 int	writenstr(const char *s, int n)
 {
-	return (write(1, s, n));
+	return (write(FD, s, n));
 }

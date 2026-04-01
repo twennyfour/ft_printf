@@ -6,11 +6,18 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 22:13:56 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 00:04:26 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <parser.h>
+#include <utils.h>
+
+static void	reset_format(t_data *d)
+{
+	ft_memset(&d->format, 0, sizeof(d->format));
+	d->format.precision = -1;
+}
 
 int	parse_format(t_data *d)
 {
@@ -19,17 +26,17 @@ int	parse_format(t_data *d)
 	start = d->fmt++;
 	reset_format(d);
 	set_flags(d);
-	set_value(d, &d->format.width);
+	set_width(d);
 	if (*d->fmt == '.')
 	{
 		d->fmt++;
-		set_value(d, &d->format.precision);
+		set_precision(d);
 	}
 	if (set_specifier(d))
 	{
 		d->fmt = start;
 		return (-1);
 	}
-	resolve_flag_conflicts(d);
+	normalize_format(d);
 	return (0);
 }

@@ -6,15 +6,14 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 21:56:27 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 23:44:00 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PRINTERS_H
 # define PRINTERS_H
 
-# include <parser.h>
-# include <utils.h>
+# include <core.h>
 
 typedef struct s_num
 {

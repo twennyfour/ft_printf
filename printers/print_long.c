@@ -6,11 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 22:10:11 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 00:21:57 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
+#include <utils.h>
 
 static int	init_numdata(t_numdata *numdata, long n, t_data *d)
 {
@@ -39,14 +40,11 @@ static void	compute_padding(t_numdata *numdata, t_data *d)
 {
 	int	total;
 
-	if (d->format.precision >= 0)
-		numdata->zeros = (d->format.precision > numdata->len)
-			* (d->format.precision - numdata->len);
-	else
-		numdata->zeros = 0;
+	if (d->format.precision > numdata->len)
+		numdata->zeros = d->format.precision - numdata->len;
 	total = numdata->len + numdata->zeros + (numdata->sign != 0);
 	numdata->spaces = calculate_padding(d->format.width, total);
-	if (d->format.zero && !d->format.minus)
+	if (d->format.zero)
 	{
 		numdata->zeros += numdata->spaces;
 		numdata->spaces = 0;
