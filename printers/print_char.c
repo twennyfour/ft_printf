@@ -6,25 +6,28 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 22:41:02 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 02:31:40 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-void	print_char(t_data *d, char c)
+int	print_char(t_data *d, char c)
 {
-	int		padding;
-
 	if (in("%", c))
 	{
-		d->chars_written += write(1, &c, 1);
-		return ;
+		if (write(1, "%", 1) != 1)
+			return (-1);
+		return (++d->chars_written);
 	}
-	padding = calculate_padding(d->format.width, 1);
 	if (!d->format.minus)
-		d->chars_written += write_padding(' ', padding);
-	d->chars_written += write(1, &c, 1);
+		if (pad(d, 1) < 0)
+			return (-1);
+	if (write(1, &c, 1) != 1)
+		return (-1);
+	d->chars_written++;
 	if (d->format.minus)
-		d->chars_written += write_padding(' ', padding);
+		if (pad(d, 1) < 0)
+			return (-1);
+	return (d->chars_written);
 }

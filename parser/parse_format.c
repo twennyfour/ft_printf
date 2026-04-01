@@ -6,23 +6,11 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 16:54:38 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 02:09:30 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <parser.h>
-/*
-static void	print_format(t_format *format)
-{
-	printf("minus -> %d\n", format->minus);
-	printf("zero -> %d\n", format->zero);
-	printf("hash -> %d\n", format->hash);
-	printf("plus -> %d\n", format->plus);
-	printf("space -> %d\n", format->space);
-	printf("width -> %d\n", format->width);
-	printf("precision -> %d\n", format->precision);
-	printf("spec -> %c\n", format->spec);
-} */
 
 int	parse_format(t_data *d)
 {
@@ -41,8 +29,8 @@ int	parse_format(t_data *d)
 	if (!d->format.spec)
 	{
 		d->fmt = start;
-		return (0);
+		return (-1);
 	}
 	resolve_flag_conflicts(d);
-	return (1);
+	return (0);
 }

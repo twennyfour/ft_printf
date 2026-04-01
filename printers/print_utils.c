@@ -6,16 +6,16 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 22:40:45 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 02:46:53 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-int	calculate_padding(int width, int content_len)
+int	calculate_padding(int width, int len)
 {
-	if (width > content_len)
-		return (width - content_len);
+	if (width > len)
+		return (width - len);
 	return (0);
 }
 
@@ -25,6 +25,23 @@ int	write_padding(char c, int n)
 
 	count = 0;
 	while (n--)
-		count += write(1, &c, 1);
+	{
+		if (write(1, &c, 1) != 1)
+			return (-1);
+		count++;
+	}
 	return (count);
+}
+
+int	pad(t_data *d, int len)
+{
+	int	padding;
+	int	chars_written;
+
+	padding = calculate_padding(d->format.width, len);
+	chars_written = write_padding(' ', padding);
+	if (chars_written < 0)
+		return (-1);
+	d->chars_written += chars_written;
+	return (d->chars_written);
 }

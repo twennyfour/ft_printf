@@ -6,26 +6,29 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 22:41:15 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 02:30:58 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-void	print_str(t_data *d, char *str)
+int	print_str(t_data *d, char *str)
 {
-	int		len;
-	int		padding;
+	int	len;
 
 	if (!str)
 		str = "(null)";
 	len = ft_strlen(str);
 	if (d->format.precision >= 0 && d->format.precision < len)
 		len = d->format.precision;
-	padding = calculate_padding(d->format.width, len);
 	if (!d->format.minus)
-		d->chars_written += write_padding(' ', padding);
-	d->chars_written += write(1, str, len);
-	if (d->format.minus)
-		d->chars_written += write_padding(' ', padding);
+		if (pad(d, len) < 0)
+			return (-1);
+	if (write(1, str, len) != len)
+		return (-1);
+	d->chars_written += len;
+	if (!d->format.minus)
+		if (pad(d, len) < 0)
+			return (-1);
+	return (d->chars_written);
 }

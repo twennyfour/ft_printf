@@ -6,13 +6,13 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 00:45:56 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 02:45:43 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 
-static void	init_numdata(t_numdata *numdata, long n, t_data *d)
+static int	init_numdata(t_numdata *numdata, long n, t_data *d)
 {
 	ft_memset(numdata, 0, sizeof(t_numdata));
 	numdata->is_negative = (n < 0);
@@ -26,10 +26,13 @@ static void	init_numdata(t_numdata *numdata, long n, t_data *d)
 		numdata->num = ltoa(-n);
 	else
 		numdata->num = ltoa(n);
+	if (!numdata->num)
+		return (-1);
 	if (!d->format.precision && !n)
 		numdata->len = 0;
 	else
 		numdata->len = ft_strlen(numdata->num);
+	return (0);
 }
 
 static void	compute_padding(t_numdata *numdata, t_data *d)
@@ -50,37 +53,81 @@ static void	compute_padding(t_numdata *numdata, t_data *d)
 	}
 }
 
-static void	print_right(t_data *d, t_numdata *numdata)
+static int	print_right(t_data *d, t_numdata *numdata)
 {
 	if (numdata->spaces)
-		d->chars_written += write_padding(' ', numdata->spaces);
+	{
+		if (write_padding(' ', numdata->spaces) != numdata->spaces)
+			return (-1);
+		d->chars_written += numdata->spaces;
+	}
 	if (numdata->sign)
-		d->chars_written += write(1, &numdata->sign, 1);
-	d->chars_written += write_padding('0', numdata->zeros);
+	{
+		if (write(1, &numdata->sign, 1) != 1)
+			return (-1);
+		d->chars_written++;
+	}
+	if (write_padding('0', numdata->zeros) != numdata->zeros)
+		return (-1);
+	d->chars_written += numdata->zeros;
 	if (numdata->len)
-		d->chars_written += write(1, numdata->num, numdata->len);
+	{
+		if (write(1, numdata->num, numdata->len) != numdata->len)
+			return (-1);
+		d->chars_written += numdata->len;
+	}
+	return (d->chars_written);
 }
 
-static void	print_left(t_data *d, t_numdata *numdata)
+static int	print_left(t_data *d, t_numdata *numdata)
 {
 	if (numdata->sign)
-		d->chars_written += write(1, &numdata->sign, 1);
-	d->chars_written += write_padding('0', numdata->zeros);
+	{
+		if (write(1, &numdata->sign, 1) != 1)
+			return (-1);
+		d->chars_written++;
+	}
+	if (write_padding('0', numdata->zeros) != numdata->zeros)
+		return (-1);
+	d->chars_written += numdata->zeros;
 	if (numdata->len)
-		d->chars_written += write(1, numdata->num, numdata->len);
+	{
+		if (write(1, numdata->num, numdata->len) != numdata->len)
+			return (-1);
+		d->chars_written += numdata->len;
+	}
 	if (numdata->spaces)
-		d->chars_written += write_padding(' ', numdata->spaces);
+	{
+		if (write_padding(' ', numdata->spaces) != numdata->spaces)
+			return (-1);
+		d->chars_written += numdata->spaces;
+	}
+	return (d->chars_written);
 }
 
-void	print_long(t_data *d, long n)
+int	print_long(t_data *d, long n)
 {
 	t_numdata	numdata;
 
-	init_numdata(&numdata, n, d);
+	if (init_numdata(&numdata, n, d))
+		return (-1);
 	compute_padding(&numdata, d);
 	if (d->format.minus)
-		print_left(d, &numdata);
+	{
+		if (print_left(d, &numdata) < 0)
+		{
+			free(numdata.num);
+			return (-1);
+		}
+	}
 	else
-		print_right(d, &numdata);
+	{
+		if (print_right(d, &numdata) < 0)
+		{
+			free(numdata.num);
+			return (-1);
+		}
+	}
 	free(numdata.num);
+	return (0);
 }

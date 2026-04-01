@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:31:59 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 01:37:24 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 01:53:21 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,6 @@
 
 # include <printers.h>
 
-void	dispatch(t_data *d);
+int	dispatch(t_data *d);
 
 #endif
