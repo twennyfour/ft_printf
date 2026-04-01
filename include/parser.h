@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 01:59:34 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:13:25 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 # include <stdio.h>
 /****************/
 # include <stdarg.h>
-# include <libft.h>
 # include <utils.h>
 
 # define SPECIFIERS "cspdiuxX%"
@@ -51,7 +50,7 @@ void	set_flags(t_data *d);
 
 void	set_value(t_data *d, int *n);
 
-void	set_specifier(t_data *d);
+int		set_specifier(t_data *d);
 
 void	resolve_flag_conflicts(t_data *d);
 

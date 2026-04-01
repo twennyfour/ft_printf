@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 16:51:20 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:13:06 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,11 +60,11 @@ void	set_value(t_data *d, int *n)
 	}
 }
 
-void	set_specifier(t_data *d)
+int	set_specifier(t_data *d)
 {
 	if (!in(SPECIFIERS, *d->fmt))
-		return ;
-	d->format.spec = *d->fmt++;
+		return (-1);
+	return (d->format.spec = *d->fmt++, 0);
 }
 
 void	resolve_flag_conflicts(t_data *d)

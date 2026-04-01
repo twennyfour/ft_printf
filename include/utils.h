@@ -6,15 +6,22 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:39:02 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 23:43:21 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:06:01 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef UTILS_H
 # define UTILS_H
 
+# include <unistd.h>
+# include <libft.h>
+
 int		in(char *s, char c);
 
 char	*ltoa(long n);
+
+int		writenchar(char c, int n);
+int		writenstr(const char *s, int n);
+int		writestr(const char *s);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 03:51:42 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 21:56:00 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	print_str(t_data *d, char *str)
 	if (!d->format.minus)
 		if (pad(d, len) < 0)
 			return (-1);
-	if (write(1, str, len) != len)
+	if (writenstr(str, len) < 0)
 		return (-1);
 	d->chars_written += len;
 	if (d->format.minus)

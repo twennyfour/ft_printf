@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 02:09:30 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:13:56 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,7 @@ int	parse_format(t_data *d)
 		d->fmt++;
 		set_value(d, &d->format.precision);
 	}
-	set_specifier(d);
-	if (!d->format.spec)
+	if (set_specifier(d))
 	{
 		d->fmt = start;
 		return (-1);

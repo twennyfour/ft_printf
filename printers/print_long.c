@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 03:07:18 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 22:10:11 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,22 +57,22 @@ static int	print_right(t_data *d, t_numdata *numdata)
 {
 	if (numdata->spaces)
 	{
-		if (write_padding(' ', numdata->spaces) != numdata->spaces)
+		if (writenchar(' ', numdata->spaces) < 0)
 			return (-1);
 		d->chars_written += numdata->spaces;
 	}
 	if (numdata->sign)
 	{
-		if (write(1, &numdata->sign, 1) != 1)
+		if (writenchar(numdata->sign, 1) < 0)
 			return (-1);
 		d->chars_written++;
 	}
-	if (write_padding('0', numdata->zeros) != numdata->zeros)
+	if (writenchar('0', numdata->zeros) < 0)
 		return (-1);
 	d->chars_written += numdata->zeros;
 	if (numdata->len)
 	{
-		if (write(1, numdata->num, numdata->len) != numdata->len)
+		if (writenstr(numdata->num, numdata->len) < 0)
 			return (-1);
 		d->chars_written += numdata->len;
 	}
@@ -83,22 +83,22 @@ static int	print_left(t_data *d, t_numdata *numdata)
 {
 	if (numdata->sign)
 	{
-		if (write(1, &numdata->sign, 1) != 1)
+		if (writenchar(numdata->sign, 1) < 0)
 			return (-1);
 		d->chars_written++;
 	}
-	if (write_padding('0', numdata->zeros) != numdata->zeros)
+	if (writenchar('0', numdata->zeros) < 0)
 		return (-1);
 	d->chars_written += numdata->zeros;
 	if (numdata->len)
 	{
-		if (write(1, numdata->num, numdata->len) != numdata->len)
+		if (writenstr(numdata->num, numdata->len) < 0)
 			return (-1);
 		d->chars_written += numdata->len;
 	}
 	if (numdata->spaces)
 	{
-		if (write_padding(' ', numdata->spaces) != numdata->spaces)
+		if (writenchar(' ', numdata->spaces) < 0)
 			return (-1);
 		d->chars_written += numdata->spaces;
 	}
