@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 02:31:40 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 03:47:53 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	print_char(t_data *d, char c)
 {
-	if (in("%", c))
+	if (c == '%')
 	{
 		if (write(1, "%", 1) != 1)
 			return (-1);
@@ -29,5 +29,5 @@ int	print_char(t_data *d, char c)
 	if (d->format.minus)
 		if (pad(d, 1) < 0)
 			return (-1);
-	return (d->chars_written);
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 03:05:14 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 03:45:11 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,5 +43,5 @@ int	pad(t_data *d, int len)
 	if (chars_written != padding)
 		return (-1);
 	d->chars_written += chars_written;
-	return (d->chars_written);
+	return (chars_written);
 }
