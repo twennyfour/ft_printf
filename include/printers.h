@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/31 23:56:37 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/01 00:25:25 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ typedef struct s_num
 	int		len;
 	int		is_negative;
 	char	sign;
-	char	*prefix;
-	int		prefix_len;
 	int		zeros;
 	int		spaces;
 }			t_numdata;
