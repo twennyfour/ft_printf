@@ -1,6 +1,96 @@
 *This project has been created as part of the 42 curriculum by mleitao.*
 
-# Description
+<h1 id="description">Description</h1>
+
+```ft_printf``` is a custom implementation of libc's ```printf``` that formats and outputs data according to specified conversion rules.
+
+The library is compiled into a static library archive (```libftprintf.a```) and can be easily used in various C projects.
+
+<h1 id="instructions">Instructions</h1>
+
+<h3 id="requirements">Requirements</h3>
+
+- A C compiler, ideally `clang`.
+- `make`.
+
+<h3 id="makefile">Makefile</h3>
+
+Command | Description
+--|--
+`make`, `make all`, `make libftprintf.a`, `make bonus` | compile ft_printf into a static library `libftprintf.a`
+`make clean` |  removes `obj/` directory
+`make fclean` | same as `make clean` and additionally removes the library
+`make re` | same as running `make fclean` and `make`
+
+<h3 id="usage">Usage</h3>
+   
+1. Clone the repository:
+   ```bash
+   git clone ssh://git@codeberg.org/6times7/ft_printf.git
+   ```
+
+2. Go into the project directory:
+   ```bash
+   cd ft_printf
+   ```
+
+3. Compile the library:
+   ```bash
+   make
+   ```
+
+   This will generate the static library:
+   ```
+   libftprintf.a
+   ```
+
+4. Include the header in your C file:
+   ```c
+   #include <ft_printf.h>
+   ```
+
+5. Compile your program with the library:
+   ```bash
+   cc main.c -Ipath/to/headers -Lpath/to/library -lftprintf
+   ```
+
+   Or explicitly:
+
+   ```bash
+   cc main.c libftprintf.a
+   ```
+
+<h3 id="example-usage">Example usage</h3>
+
+Suppose you have a simple program `main.c`:
+
+```c
+#include <ft_printf.h>
+
+int	main(void)
+{
+    ft_printf("hello %s\n", "world!");
+  	return (0);
+}
+```
+
+Compile it with the library and header:
+
+```bash
+cc main.c -Ipath/to/headers -Lpath/to/library -lftprintf -o yippie
+```
+
+Run it:
+
+```bash
+./yippie
+```
+
+Expected output:
+
+```
+hello world!
+```
 
 <table>
   <tr>
@@ -19,11 +109,10 @@
   </tr>
 </table>
 
-This function supports several format specifiers, described below. \
 These are optional, can be used in any combination, and are implemented as: \
 <code>%[flags][width][.precision]specifier</code>
 
-The table below lists supported format specifiers:
+This function supports several format specifiers, described below.
 
 <table>
     <tr>
@@ -105,7 +194,22 @@ The table below lists supported format specifiers:
 </table>
 
 
-# Resources
-- https://www.lix.polytechnique.fr/~liberti/public/computing/prog/c/C/FUNCTIONS/format.html
-- https://www.academia.edu/10297206/Secrets_of_printf_
-- https://zhxnlai.github.io/printf/#/
+<h1 id="resources">Resources</h1>
+
+<h3 id="references">References</h3>
+
+- ```man 3 printf```
+- Peer discussions
+- [printf format identifiers.](https://www.lix.polytechnique.fr/~liberti/public/computing/prog/c/C/FUNCTIONS/format.html)
+- [Secrets of “printf”](https://www.academia.edu/10297206/Secrets_of_printf_)
+- [Printf Format String Visualizer](https://zhxnlai.github.io/printf/#/)
+
+<h3 id="llm_usage">LLM usage</h3>
+
+LLMs were used for:
+- Project structure design decisions
+- Parts of this README
+
+<h3 id="tests">Tests</h3>
+
+This project was tested against [printfTester](https://github.com/Tripouille/printfTester). Kudos to [@Tripouille](https://github.com/Tripouille) for providing this test suite.
