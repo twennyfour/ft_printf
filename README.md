@@ -353,7 +353,8 @@ Each specifier is handled by a dedicated function responsible for:
 <h3 id="llm_usage">LLM Usage</h3>
 
 LLMs were used for:
-- Project structure design decisions
+- Project structure
+- Design decisions
 - Parts of this README
 
 <h3 id="tests">Tests</h3>
