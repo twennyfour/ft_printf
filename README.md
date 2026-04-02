@@ -309,7 +309,7 @@ Each specifier is handled by a dedicated function responsible for:
 - Handling alignment and flag interactions
 - Applying precision rules
 
-<h3 id="parsing_flow">Execution Flow</h3>
+<h3 id="execution_flow">Execution Flow</h3>
 
 ```mermaid
     flowchart TD;
