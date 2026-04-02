@@ -176,7 +176,7 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">%</td>
-        <td>% followed by another % character writes % to the screen.</td>
+        <td>Writes the character %.</td>
     </tr>
     <tr>
         <td align="center">c</td>
