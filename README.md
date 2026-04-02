@@ -304,15 +304,6 @@ typedef struct s_num
 }			t_numdata;
 ```
 
-<h3 id="formatting_logic">Formatting Logic</h3>
-
-Each specifier is handled by a dedicated function responsible for:
-
-- Converting the argument to the appropriate representation
-- Applying width and padding (spaces and zeros)
-- Handling alignment and flag interactions
-- Applying precision rules
-
 <h3 id="execution_flow">Execution Flow</h3>
 
 ```mermaid
