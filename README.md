@@ -220,20 +220,53 @@ Parsing stops once a valid specifier is found, and the collected information is 
 
 <h3 id="data_structures">Data Structures</h3>
 
-A [`struct`](./include/core.h) is used to store a parsed conversion specification. This structure contains fields for flags, width, precision, and the specifier itself.
+A [`structure`](./include/core.h) is used to store a parsed conversion specification. This structure contains fields for flags, width, precision, and the specifier itself.
+
+Additionally, a global [`structure`](./include/core.h) is used to maintain state between functions, storing the current position in the format string, the number of characters written, the list of arguments, and the instance of the conversion specification structure.
 
 <h3 id="formatting_logic">Formatting Logic</h3>
 
-Each specifier is handled by dedicated function responsible for:
+Each specifier is handled by a dedicated function responsible for:
 
 - Converting the argument to the appropriate representation
 - Applying width and padding (spaces and zeros)
 - Handling alignment and flag interactions
 - Applying precision rules
 
-<h3 id="design_choices">Design Choices</h3>
+<h3 id="project_structure">Project Structure</h3>
 
-A modular approach was chosen to separate parsing, formatting logic and printing. This improves readability, maintainability and scalability.
+The project is organized into modular components to separate [parsing](./parser/), [printing](./printers/) and [utility](./utils/) logic. \
+Each part of the implementation is isolated in its own directory to improve readability, maintainability, and scalability.
+
+The following tree outlines the overall structure:
+
+```
+.
+├── ft_printf.c           # main entry point
+├── include               # header files (interfaces and shared definitions)
+│   ├── core.h
+│   ├── ft_printf.h
+│   ├── parser.h
+│   ├── printers.h
+│   └── utils.h
+├── Makefile              # Makefile
+├── parser                # parsing of format string
+│   ├── parse_format.c
+│   └── parse_utils.c
+├── printers              # conversion handlers (printing logic)
+│   ├── print_c.c
+│   ├── print_diu.c
+│   ├── print_hex.c
+│   ├── print_s.c
+│   └── render_number.c
+├── README.md
+└── utils                 # helper functions
+    ├── char.c
+    ├── convert.c
+    ├── io.c
+    ├── memory.c
+    └── string.c
+```
 
 <h1 id="resources">Resources</h1>
 
