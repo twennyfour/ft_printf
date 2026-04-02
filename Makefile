@@ -5,7 +5,7 @@
 NAME				= libftprintf.a
 
 CC					= cc
-CFLAGS				= -Wall -Wextra -Werror -I$(INCLUDE_DIR) -I$(LIBFT_DIR)
+CFLAGS				= -Wall -Wextra -Werror -I. -I$(INCLUDE_DIR) -I$(LIBFT_DIR)
 
 INCLUDE_DIR			= include
 
