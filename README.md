@@ -8,13 +8,11 @@ Built as a static library (```libftprintf.a```) for easy integration into variou
 
 <h3 id="prototype">Function Prototype</h3>
 
-This implementation follows the C standard implementation of `printf`.
+This implementation aims to replicate the behavior of the standard `printf` function.
 
 ```c
 int	ft_printf(const char *fmt, ...);
 ```
-
-Returns the number of characters written, or a negative value on error.
 
 <h1 id="instructions">Instructions</h1>
 
