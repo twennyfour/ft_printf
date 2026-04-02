@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 03:59:52 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 04:18:10 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static int	dispatch(t_data *d)
 		return (-1);
 }
 
-static int	test_loop(t_data *d)
+static int	inner_loop(t_data *d)
 {
 	char	*next;
 	int		tmp;
@@ -69,35 +69,6 @@ static int	test_loop(t_data *d)
 	return (d->chars_written += writestr(d->fmt), tmp);
 }
 
-/*
-static int	inner_loop(t_data *d)
-{
-	int	error;
-
-	error = 0;
-	while (*d->fmt)
-	{
-		if (*d->fmt == '%')
-		{
-			error = parse_format(d);
-			if (error)
-				break ;
-			error = dispatch(d);
-			if (error)
-				break ;
-			continue ;
-		}
-		if (write(1, d->fmt++, 1) < 0)
-		{
-			error = -1;
-			break ;
-		}
-		d->chars_written++;
-	}
-	return (d->chars_written += writestr(d->fmt), error);
-}
-*/
-
 int	ft_printf(const char *fmt, ...)
 {
 	t_data		d;
@@ -105,7 +76,7 @@ int	ft_printf(const char *fmt, ...)
 
 	init_data(&d, fmt);
 	va_start(d.args, fmt);
-	error = test_loop(&d);
+	error = inner_loop(&d);
 	va_end(d.args);
 	if (error)
 		return (-1);
