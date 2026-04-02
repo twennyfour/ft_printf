@@ -29,14 +29,9 @@ Command | Description
    git clone ssh://git@codeberg.org/6times7/ft_printf.git
    ```
 
-2. Go into the project directory:
+2. Compile the library:
    ```bash
-   cd ft_printf
-   ```
-
-3. Compile the library:
-   ```bash
-   make
+   make -C ft_printf
    ```
 
    This will generate the static library:
@@ -44,12 +39,12 @@ Command | Description
    libftprintf.a
    ```
 
-4. Include the header in your C file:
+3. Include the header in your C file:
    ```c
    #include <ft_printf.h>
    ```
 
-5. Compile your program with the library:
+4. Compile your program with the library:
    ```bash
    cc main.c -Ipath/to/header -Lpath/to/library -lftprintf
    ```
