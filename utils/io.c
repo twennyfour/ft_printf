@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:49:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 03:56:13 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:33:14 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,6 @@ int	writenchar(char c, int n)
 		count++;
 	}
 	return (count);
-}
-
-int	writestr(const char *s)
-{
-	return (write(FD, s, ft_strlen(s)));
 }
 
 int	writenstr(const char *s, int n)

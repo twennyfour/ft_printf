@@ -6,14 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:35:34 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:48:05 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:27:41 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
-
-# include <core.h>
 
 int	ft_printf(const char *fmt, ...);
 

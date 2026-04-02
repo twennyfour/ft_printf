@@ -6,10 +6,11 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 04:18:10 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:27:53 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <core.h>
 #include <utils.h>
 #include <parser.h>
 #include <printers.h>
