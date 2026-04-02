@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 02:45:19 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:47:01 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int		print_c(t_data *d, char c);
 int		print_s(t_data *d, char *str);
 int		print_diu(t_data *d, long n, int is_signed);
 int		print_xx(t_data *d, unsigned long n, int uppercase);
+int		print_p(t_data *d, void *p);
 
 int		pad(t_data *d, int len);
 int		calculate_padding(int width, int len);

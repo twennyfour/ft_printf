@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 02:08:13 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 02:35:19 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:54:34 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,32 @@ int	print_xx(t_data *d, unsigned long n, int uppercase)
 
 	if (init_hex(&numdata, n, d, uppercase))
 		return (-1);
+	compute_padding(&numdata, d);
+	if (d->format.minus)
+	{
+		if (print_left(d, &numdata) < 0)
+			return (free(numdata.num), -1);
+	}
+	else
+	{
+		if (print_right(d, &numdata) < 0)
+			return (free(numdata.num), -1);
+	}
+	return (free(numdata.num), 0);
+}
+
+int	print_p(t_data *d, void *p)
+{
+	t_numdata		numdata;
+	unsigned long	addr;
+
+	if (!p)
+		return (print_s(d, "(nil)"));
+	addr = (unsigned long)p;
+	if (init_hex(&numdata, addr, d, 0))
+		return (-1);
+	numdata.prefix = "0x";
+	numdata.prefix_len = 2;
 	compute_padding(&numdata, d);
 	if (d->format.minus)
 	{
