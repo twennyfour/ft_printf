@@ -2,7 +2,7 @@
 
 <h1 id="description">Description</h1>
 
-```ft_printf``` is a custom implementation of libc's ```printf``` that formats and outputs data according to specified conversion rules.
+```ft_printf``` is a custom implementation of libc's ```printf``` function that formats and outputs data according to specified conversion rules.
 
 The library is compiled into a static library archive (```libftprintf.a```) and can be easily used in various C projects.
 
@@ -143,7 +143,7 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">number</td>
-        <td>Minimum number of characters to be printed. If the converted value is shorter width, the converted value is prepended (or appended, if the flag '-' is set) with blank spaces. The value is not truncated even if the result is larger.</td>
+        <td>Minimum number of characters to be printed. If the converted value is shorter than the specified width, it is prepended with spaces (or appended if the '-' flag is set). The value is not truncated.</td>
     </tr>
     <tr>
         <td align="center">*</td>
@@ -154,7 +154,7 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">.number</td>
-        <td>For integer specifiers (d, i, u, x, X) − precision specifies the minimum number of digits to be written. If the value to be written is shorter than this number, the result is padded with leading zeros. The value is not truncated even if the result is longer. A precision of 0 means that no character is written for the value 0. For s − this is the maximum number of characters to be printed. By default all characters are printed until the ending null character is encountered. For c type − it has no effect. When no precision is specified, the default is 1. If the period is specified without an explicit value for precision, 0 is assumed.</td>
+        <td>For integer specifiers (`d`, `i`, `u`, `x`, `X`) − precision specifies the minimum number of digits to be written. If the value to be written is shorter than this number, the result is padded with leading zeros. The value is not truncated even if the result is longer. A precision of 0 means that no character is written for the value 0. For s − this is the maximum number of characters to be printed. By default all characters are printed until the ending null character is encountered. For c type − it has no effect. When no precision is specified, the default is 1. If the period is specified without an explicit value for precision, 0 is assumed.</td>
     </tr>
     <tr>
         <td align="center">.*</td>
