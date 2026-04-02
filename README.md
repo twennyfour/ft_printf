@@ -257,7 +257,7 @@ If no valid specifier is found, the behavior is considered undefined, according 
 
 <h3 id="data_structures">Data Structures</h3>
 
-A [`structure`](./include/core.h) is used to represent a parsed conversion specification. \
+A [structure](./include/core.h) is used to represent a parsed conversion specification. \
 It contains fields for each flag, as well as width, precision, and the specifier.
 
 ```c
@@ -274,7 +274,7 @@ typedef struct s_format
 }			t_format;
 ```
 
-Additionally, another [`structure`](./include/core.h) is used to maintain state across the formatting process. \
+Additionally, another [structure](./include/core.h) is used to maintain state across the formatting process. \
 It stores the current position in the format string, the number of characters written, the list of arguments, and an instance of the conversion specification structure.
 
 ```c
@@ -287,7 +287,7 @@ typedef struct s_data
 }	t_data;
 ```
 
-For numeric conversions, a dedicated [`structure`](./include/printers.h) stores all information required for formatting. \
+For numeric conversions, a dedicated [structure](./include/printers.h) stores all information required for formatting. \
 This includes the string representation of the number, its length, sign information, padding information, and, for the `x`, `X` and `p` specifiers, the associated prefix and its length.
 
 ```c
@@ -342,13 +342,6 @@ Each specifier is handled by a dedicated function responsible for:
 
     O --> B
 ```
-
-<h1 id="limitations">Limitations</h1>
-
-- Does not support floating-point convertions (`f`, `e`, `g`)
-- Undefined behavior for invalid format specifiers
-- No locale handling
-- No length modifiers
 
 <h1 id="resources">Resources</h1>
 
