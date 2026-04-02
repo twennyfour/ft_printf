@@ -1,7 +1,0 @@
-.gitignore
-tests/
-*.o
-*.a
-*.out
-objs/
-printfTester/
