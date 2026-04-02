@@ -60,7 +60,7 @@ Command | Description
    cc main.c libftprintf.a
    ```
 
-<h3 id="example-usage">Example usage</h3>
+<h3 id="example-usage">Example Usage</h3>
 
 Suppose you have a simple program `main.c`:
 
@@ -91,6 +91,9 @@ Expected output:
 ```
 hello world!
 ```
+<h1 id="format_specification">Format Specification</h1>
+
+The format specification is as follows:
 
 <table>
   <tr>
@@ -109,8 +112,10 @@ hello world!
   </tr>
 </table>
 
-These are optional, can be used in any combination, and are implemented as: \
-<code>%[flags][width][.precision]specifier</code>
+The precision field is introduced by a `.` followed by a number or a `*`.
+
+The general format of a conversion specification is: \
+`%[flags][width][.precision]specifier`
 
 This function supports several format specifiers, described below.
 
@@ -127,7 +132,7 @@ This function supports several format specifiers, described below.
         <td>Prepends the converted value with a plus or minus sign (+ or -), even for positive numbers. By default, only negative numbers are prepended with a sign.</td>
     </tr>
     <tr>
-        <td align="center">space</td>
+        <td align="center">(space)</td>
         <td>Prepends the converted value with a space, if this value is a positive number or an empty string. Ignored if the flag '+' is set.</td>
     </tr>
     <tr>
@@ -154,7 +159,10 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">.number</td>
-        <td>For integer specifiers (`d`, `i`, `u`, `x`, `X`) − precision specifies the minimum number of digits to be written. If the value to be written is shorter than this number, the result is padded with leading zeros. The value is not truncated even if the result is longer. A precision of 0 means that no character is written for the value 0. For s − this is the maximum number of characters to be printed. By default all characters are printed until the ending null character is encountered. For c type − it has no effect. When no precision is specified, the default is 1. If the period is specified without an explicit value for precision, 0 is assumed.</td>
+        <td>For integer specifiers (<b>d</b>, <b>i</b>, <b>u</b>, <b>x</b>, <b>X</b>), precision specifies the minimum number of digits to be written. If the value is shorter, the result is padded with leading zeros. The value is not truncated. A precision of 0 means that no character is written for the value 0.</br>
+        For <b>s</b>, precision specifies the maximum number of characters to be printed.</br>
+        For <b>c</b>, it has no effect.</br>
+        If no precision is specified, the default is 1. If the period is specified without a value, 0 is assumed.</td>
     </tr>
     <tr>
         <td align="center">.*</td>
@@ -193,6 +201,39 @@ This function supports several format specifiers, described below.
     </tr>
 </table>
 
+<h1 id="design_implementation">Design and Implementation</h1>
+
+<h3 id="overview">Overview</h3>
+
+The implementation of `ft_printf` is based on parsing the format string sequentially and handling each conversion specification individually. When a `%` character is encountered, the following characters are parsed to extract formatting flags, width, precision, and the corresponding specifier.
+
+<h3 id="parsing_strategy">Parsing Strategy</h3>
+
+The format string is processed character by character. Upon encountering a conversion specifier, the parser extracts:
+
+- Flags
+- Field width
+- Precision
+- Specifier
+
+Parsing stops once a valid specifier is found, and the collected information is stored in a struct to later be used to format the output. If no valid specifier is found, the format is outputted as a string.
+
+<h3 id="data_structures">Data Structures</h3>
+
+A [`struct`](./include/core.h) is used to store a parsed conversion specification. This structure contains fields for flags, width, precision, and the specifier itself.
+
+<h3 id="formatting_logic">Formatting Logic</h3>
+
+Each specifier is handled by dedicated function responsible for:
+
+- Converting the argument to the appropriate representation
+- Applying width and padding (spaces and zeros)
+- Handling alignment and flag interactions
+- Applying precision rules
+
+<h3 id="design_choices">Design Choices</h3>
+
+A modular approach was chosen to separate parsing, formatting logic and printing. This improves readability, maintainability and scalability.
 
 <h1 id="resources">Resources</h1>
 
@@ -204,7 +245,7 @@ This function supports several format specifiers, described below.
 - [Secrets of “printf”](https://www.academia.edu/10297206/Secrets_of_printf_)
 - [Printf Format String Visualizer](https://zhxnlai.github.io/printf/#/)
 
-<h3 id="llm_usage">LLM usage</h3>
+<h3 id="llm_usage">LLM Usage</h3>
 
 LLMs were used for:
 - Project structure design decisions
