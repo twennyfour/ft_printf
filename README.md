@@ -114,8 +114,11 @@ The format specification is as follows:
 
 The precision field is introduced by a `.` followed by a number or a `*`.
 
-The general format of a conversion specification is: \
-`%[flags][width][.precision]specifier`
+The general format of a conversion specification is:
+
+```
+%[flags][width][.precision]specifier
+```
 
 This function supports several format specifiers, described below.
 
