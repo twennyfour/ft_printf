@@ -131,7 +131,7 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">(space)</td>
-        <td>Prepends the converted value with a space, if this value is a positive number or an empty string. Ignored if the flag '+' is set.</td>
+        <td>Prepends the converted value with a space if it is a positive number. Ignored if the flag '+' is set.</td>
     </tr>
     <tr>
         <td align="center">#</td>
