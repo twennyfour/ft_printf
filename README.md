@@ -2,9 +2,19 @@
 
 <h1 id="description">Description</h1>
 
-```ft_printf``` is a custom implementation of libc's ```printf``` function that formats and outputs data according to specified conversion rules.
+A custom implementation of the C standard library `printf` function, supporting formatted output with flags, width, precision, and multiple specifiers.
 
-The library is compiled into a static library archive (```libftprintf.a```) and can be easily used in various C projects.
+Built as a static library (```libftprintf.a```) for easy integration into various C projects.
+
+<h3 id="prototype">Function Prototype</h3>
+
+This implementation follows the C standard implementation of `printf`.
+
+```c
+int	ft_printf(const char *fmt, ...);
+```
+
+Returns the number of characters written, or a negative value on error.
 
 <h1 id="instructions">Instructions</h1>
 
@@ -29,17 +39,12 @@ Command | Description
    git clone ssh://git@codeberg.org/6times7/ft_printf.git
    ```
 
-2. Compile the library:
+2. Build it:
    ```bash
    make -C ft_printf
    ```
 
-   This will generate the static library:
-   ```
-   libftprintf.a
-   ```
-
-3. Include the header in your C file:
+3. Include the header in your source file:
    ```c
    #include <ft_printf.h>
    ```
@@ -57,7 +62,7 @@ Command | Description
 
 <h3 id="example-usage">Example Usage</h3>
 
-Suppose you have a simple program `main.c`:
+Example program `main.c`:
 
 ```c
 #include <ft_printf.h>
@@ -86,6 +91,7 @@ Expected output:
 ```
 hello world!
 ```
+
 <h1 id="format_specification">Format Specification</h1>
 
 The format specification is as follows:
@@ -159,7 +165,7 @@ This function supports several format specifiers, described below.
         <td align="center">.number</td>
         <td>For integer specifiers (<b>d</b>, <b>i</b>, <b>u</b>, <b>x</b>, <b>X</b>), precision specifies the minimum number of digits to be written. If the value is shorter, the result is padded with leading zeros. The value is not truncated. A precision of 0 means that no character is written for the value 0.</br>
         For <b>s</b>, precision specifies the maximum number of characters to be printed.</br>
-        If no precision is specified, the default is 1. If the period is specified without a value, 0 is assumed.</td>
+        If the period is specified without a value, 0 is assumed.</td>
     </tr>
     <tr>
         <td align="center">.*</td>
@@ -241,7 +247,7 @@ The following tree outlines the overall structure:
 
 <h3 id="parsing_strategy">Parsing Strategy</h3>
 
-The format string is written until the first occurrence of the character `%`. If it is encountered, the subsequent characters up to and including the specifier are parsed to extract:
+The format string is written until the first occurrence of the character `%`. If it is encountered, all subsequent characters up to the specifier are parsed to extract:
 
 - Flags
 - Field width
@@ -338,6 +344,13 @@ Each specifier is handled by a dedicated function responsible for:
 
     O --> B
 ```
+
+<h1 id="limitations">Limitations</h1>
+
+- Does not support floating-point convertions (`f`, `e`, `g`)
+- Undefined behavior for invalid format specifiers
+- No locale handling
+- No length modifiers
 
 <h1 id="resources">Resources</h1>
 
