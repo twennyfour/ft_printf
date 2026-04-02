@@ -51,7 +51,7 @@ Command | Description
 
 5. Compile your program with the library:
    ```bash
-   cc main.c -Ipath/to/headers -Lpath/to/library -lftprintf
+   cc main.c -Ipath/to/header -Lpath/to/library -lftprintf
    ```
 
    Or explicitly:
@@ -77,7 +77,7 @@ int	main(void)
 Compile it with the library and header:
 
 ```bash
-cc main.c -Ipath/to/headers -Lpath/to/library -lftprintf -o yippie
+cc main.c -Ipath/to/header -Lpath/to/library -lftprintf -o yippie
 ```
 
 Run it:
