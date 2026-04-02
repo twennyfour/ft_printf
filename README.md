@@ -192,15 +192,15 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">d or i</td>
-        <td>Writes a signed integer to decimal representation.</td>
+        <td>Writes a signed integer in decimal representation.</td>
     </tr>
     <tr>
         <td align="center">u</td>
-        <td>Writes an unsigned integer to decimal representation.</td>
+        <td>Writes an unsigned integer in decimal representation.</td>
     </tr>
     <tr>
         <td align="center">x or X</td>
-        <td>Writes an unsigned integer to hexadecimal representation.</td>
+        <td>Writes an unsigned integer in hexadecimal representation.</td>
     </tr>
 </table>
 
