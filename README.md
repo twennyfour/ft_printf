@@ -92,18 +92,18 @@ The format specification is as follows:
 
 <table>
   <tr>
-    <td align="center">%</td>
-    <td align="center">Flags</td>
-    <td align="center">Field width</td>
-    <td align="center">Precision</td>
-    <td align="center">Specifier</td>
+    <td align="center"><b>%</b></td>
+    <td align="center"><b>Flags</b></td>
+    <td align="center"><b>Field width</b></td>
+    <td align="center"><b>Precision</b></td>
+    <td align="center"><b>Specifier</b></td>
   </tr>
   <tr>
-    <td align="center">Required</td>
+    <td align="center"><b>Required</b></td>
     <td align="center">Optional</td>
     <td align="center">Optional</td>
     <td align="center">Optional</td>
-    <td align="center">Required</td>
+    <td align="center"><b>Required</b></td>
   </tr>
 </table>
 
