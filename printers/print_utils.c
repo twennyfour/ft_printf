@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 01:47:12 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:27:13 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,8 @@ void	compute_padding(t_numdata *numdata, t_data *d)
 
 	if (d->format.precision > numdata->len)
 		numdata->zeros = d->format.precision - numdata->len;
-	total = numdata->len + numdata->zeros + (numdata->sign != 0);
+	total = numdata->len + numdata->zeros
+		+ (numdata->sign != 0) + numdata->prefix_len;
 	numdata->spaces = calculate_padding(d->format.width, total);
 	if (d->format.zero)
 	{
@@ -62,6 +63,8 @@ int	print_right(t_data *d, t_numdata *numdata)
 			return (-1);
 		d->chars_written++;
 	}
+	if (numdata->prefix)
+		d->chars_written += writenstr(numdata->prefix, numdata->prefix_len);
 	if (writenchar('0', numdata->zeros) < 0)
 		return (-1);
 	d->chars_written += numdata->zeros;
@@ -82,6 +85,8 @@ int	print_left(t_data *d, t_numdata *numdata)
 			return (-1);
 		d->chars_written++;
 	}
+	if (numdata->prefix)
+		d->chars_written += writenstr(numdata->prefix, numdata->prefix_len);
 	if (writenchar('0', numdata->zeros) < 0)
 		return (-1);
 	d->chars_written += numdata->zeros;

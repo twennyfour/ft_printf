@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:30:26 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 01:50:14 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:44:07 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,10 @@ int	dispatch(t_data *d)
 		return (print_diu(d, (long)va_arg(d->args, int), 1));
 	else if (spec == 'u')
 		return (print_diu(d, (unsigned long)va_arg(d->args, unsigned int), 0));
+	else if (spec == 'x')
+		return (print_xx(d, va_arg(d->args, unsigned int), 0));
+	else if (spec == 'X')
+		return (print_xx(d, va_arg(d->args, unsigned int), 1));
 	else
 		return (-1);
 }

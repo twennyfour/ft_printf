@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 01:49:28 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:36:49 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	init_unsigned(t_numdata *numdata, unsigned long n, t_data *d)
 	d->format.plus = 0;
 	d->format.space = 0;
 	ft_memset(numdata, 0, sizeof(t_numdata));
-	numdata->num = ultoa(n, BASE_10);
+	numdata->num = ultoa_base(n, 10, 0);
 	if (!numdata->num)
 		return (-1);
 	if (!d->format.precision && !n)

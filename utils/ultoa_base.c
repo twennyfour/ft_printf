@@ -1,48 +1,51 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ultoa.c                                            :+:      :+:    :+:   */
+/*   ultoa_base.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 01:21:16 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 01:27:32 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:32:59 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <utils.h>
 
-static int	ft_ndigits(unsigned long n, unsigned long rlen)
+static int	get_len(unsigned long n, int base)
 {
-	size_t	len;
+	int	len;
 
-	len = (n == 0);
-	while (n)
+	len = 1;
+	while (n >= (unsigned long)base)
 	{
+		n /= base;
 		len++;
-		n /= rlen;
 	}
 	return (len);
 }
 
-char	*ultoa(unsigned long n, const char *base)
+char	*ultoa_base(unsigned long n, int base, int uppercase)
 {
-	int		rlen;
+	char	*str;
+	char	*digits;
 	int		len;
-	char	*res;
-	char	*end;
 
-	rlen = ft_strlen(base);
-	len = ft_ndigits(n, rlen);
-	res = malloc(len + 1);
-	if (!res)
+	if (base < 2 || base > 16)
 		return (NULL);
-	end = res + len;
-	*end-- = '\0';
-	while (end >= res)
+	if (uppercase)
+		digits = "0123456789ABCDEF";
+	else
+		digits = "0123456789abcdef";
+	len = get_len(n, base);
+	str = malloc(len + 1);
+	if (!str)
+		return (NULL);
+	str[len] = '\0';
+	while (len--)
 	{
-		*end-- = base[n % rlen];
-		n /= rlen;
+		str[len] = digits[n % base];
+		n /= base;
 	}
-	return (res);
+	return (str);
 }
