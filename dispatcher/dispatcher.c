@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:30:26 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:45:18 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 01:50:14 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,15 @@ int	dispatch(t_data *d)
 
 	spec = d->format.spec;
 	if (spec == 'c')
-		return (print_char(d, va_arg(d->args, int)));
+		return (print_c(d, va_arg(d->args, int)));
 	else if (spec == 's')
-		return (print_str(d, va_arg(d->args, char *)));
+		return (print_s(d, va_arg(d->args, char *)));
 	else if (spec == '%')
-		return (print_char(d, spec));
+		return (print_c(d, spec));
 	else if (spec == 'd' || spec == 'i')
-		return (print_long(d, (long)va_arg(d->args, int)));
+		return (print_diu(d, (long)va_arg(d->args, int), 1));
+	else if (spec == 'u')
+		return (print_diu(d, (unsigned long)va_arg(d->args, unsigned int), 0));
 	else
 		return (-1);
 }

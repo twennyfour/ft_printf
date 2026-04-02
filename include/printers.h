@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:44:00 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 01:49:51 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,15 @@ typedef struct s_num
 	int		spaces;
 }			t_numdata;
 
-int	print_char(t_data *d, char c);
-int	print_str(t_data *d, char *str);
-int	print_long(t_data *d, long n);
+int		print_c(t_data *d, char c);
+int		print_s(t_data *d, char *str);
+int		print_diu(t_data *d, long n, int is_signed);
 
-int	pad(t_data *d, int len);
-int	calculate_padding(int width, int len);
+int		pad(t_data *d, int len);
+int		calculate_padding(int width, int len);
+
+void	compute_padding(t_numdata *numdata, t_data *d);
+int		print_right(t_data *d, t_numdata *numdata);
+int		print_left(t_data *d, t_numdata *numdata);
 
 #endif

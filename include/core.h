@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 23:32:20 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:33:18 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 01:20:11 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,9 @@
 
 # define SPECIFIERS "cspdiuxX%"
 # define FLAGS "-0# +"
+# define BASE_10 "0123456789"
+# define BASE_16_LOWER "0123456789abcdef"
+# define BASE_16_UPPER "0123456789ABCDEF"
 
 typedef struct s_format
 {

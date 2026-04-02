@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:43:11 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 01:47:12 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,4 +31,71 @@ int	pad(t_data *d, int len)
 		return (-1);
 	d->chars_written += chars_written;
 	return (chars_written);
+}
+
+void	compute_padding(t_numdata *numdata, t_data *d)
+{
+	int	total;
+
+	if (d->format.precision > numdata->len)
+		numdata->zeros = d->format.precision - numdata->len;
+	total = numdata->len + numdata->zeros + (numdata->sign != 0);
+	numdata->spaces = calculate_padding(d->format.width, total);
+	if (d->format.zero)
+	{
+		numdata->zeros += numdata->spaces;
+		numdata->spaces = 0;
+	}
+}
+
+int	print_right(t_data *d, t_numdata *numdata)
+{
+	if (numdata->spaces)
+	{
+		if (writenchar(' ', numdata->spaces) < 0)
+			return (-1);
+		d->chars_written += numdata->spaces;
+	}
+	if (numdata->sign)
+	{
+		if (writenchar(numdata->sign, 1) < 0)
+			return (-1);
+		d->chars_written++;
+	}
+	if (writenchar('0', numdata->zeros) < 0)
+		return (-1);
+	d->chars_written += numdata->zeros;
+	if (numdata->len)
+	{
+		if (writenstr(numdata->num, numdata->len) < 0)
+			return (-1);
+		d->chars_written += numdata->len;
+	}
+	return (d->chars_written);
+}
+
+int	print_left(t_data *d, t_numdata *numdata)
+{
+	if (numdata->sign)
+	{
+		if (writenchar(numdata->sign, 1) < 0)
+			return (-1);
+		d->chars_written++;
+	}
+	if (writenchar('0', numdata->zeros) < 0)
+		return (-1);
+	d->chars_written += numdata->zeros;
+	if (numdata->len)
+	{
+		if (writenstr(numdata->num, numdata->len) < 0)
+			return (-1);
+		d->chars_written += numdata->len;
+	}
+	if (numdata->spaces)
+	{
+		if (writenchar(' ', numdata->spaces) < 0)
+			return (-1);
+		d->chars_written += numdata->spaces;
+	}
+	return (d->chars_written);
 }

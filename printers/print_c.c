@@ -1,35 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_str.c                                        :+:      :+:    :+:   */
+/*   print_c.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:42:34 by mleitao          ###   ########.fr       */
+/*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
+/*   Updated: 2026/04/02 01:28:46 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 #include <utils.h>
 
-int	print_str(t_data *d, char *str)
+int	print_c(t_data *d, char c)
 {
-	int	len;
+	int	chars_written;
 
-	if (!str)
-		str = "(null)";
-	len = ft_strlen(str);
-	if (d->format.precision >= 0 && d->format.precision < len)
-		len = d->format.precision;
-	if (!d->format.minus)
-		if (pad(d, len) < 0)
+	if (c == '%')
+	{
+		chars_written = writenchar(c, 1);
+		if (chars_written < 0)
 			return (-1);
-	if (writenstr(str, len) < 0)
+		d->chars_written += chars_written;
+		return (0);
+	}
+	if (!d->format.minus)
+		if (pad(d, 1) < 0)
+			return (-1);
+	if (writenchar(c, 1) != 1)
 		return (-1);
-	d->chars_written += len;
+	d->chars_written++;
 	if (d->format.minus)
-		if (pad(d, len) < 0)
+		if (pad(d, 1) < 0)
 			return (-1);
 	return (0);
 }
