@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 01:49:51 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 02:04:38 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,10 @@
 # define PRINTERS_H
 
 # include <core.h>
+
+# define BASE_10 "0123456789"
+# define BASE_16_LOWER "0123456789abcdef"
+# define BASE_16_UPPER "0123456789ABCDEF"
 
 typedef struct s_num
 {
