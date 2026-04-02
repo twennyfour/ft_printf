@@ -159,7 +159,6 @@ This function supports several format specifiers, described below.
         <td align="center">.number</td>
         <td>For integer specifiers (<b>d</b>, <b>i</b>, <b>u</b>, <b>x</b>, <b>X</b>), precision specifies the minimum number of digits to be written. If the value is shorter, the result is padded with leading zeros. The value is not truncated. A precision of 0 means that no character is written for the value 0.</br>
         For <b>s</b>, precision specifies the maximum number of characters to be printed.</br>
-        For <b>c</b>, it has no effect.</br>
         If no precision is specified, the default is 1. If the period is specified without a value, 0 is assumed.</td>
     </tr>
     <tr>
