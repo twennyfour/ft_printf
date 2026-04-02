@@ -15,7 +15,6 @@ INCLUDE_DIR			= include
 
 UTILS_DIR			= utils
 PARSER_DIR			= parser
-DISPATCHER_DIR		= dispatcher
 PRINTERS_DIR		= printers
 OBJ_DIR				= obj
 
@@ -26,7 +25,6 @@ OBJ_DIR				= obj
 SRCS				= ft_printf.c \
 					  $(wildcard $(UTILS_DIR)/*.c) \
 					  $(wildcard $(PARSER_DIR)/*.c) \
-					  $(wildcard $(DISPATCHER_DIR)/*.c) \
 					  $(wildcard $(PRINTERS_DIR)/*.c)
 
 OBJS				= $(SRCS:%.c=$(OBJ_DIR)/%.o)

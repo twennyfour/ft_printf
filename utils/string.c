@@ -1,20 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   dispatcher.h                                       :+:      :+:    :+:   */
+/*   string.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/31 01:31:59 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/01 23:35:19 by mleitao          ###   ########.fr       */
+/*   Created: 2026/04/02 03:54:37 by mleitao           #+#    #+#             */
+/*   Updated: 2026/04/02 03:55:39 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef DISPATCHER_H
-# define DISPATCHER_H
+#include <utils.h>
+#include <stddef.h>
 
-# include <core.h>
+char	*ft_strchr(const char *s, int c)
+{
+	while (*s && *s != (char)c)
+		s++;
+	if (!*s && c)
+		return (NULL);
+	return ((char *)s);
+}
 
-int	dispatch(t_data *d);
+size_t	ft_strlen(const char *str)
+{
+	const char	*start;
 
-#endif
+	start = str;
+	while (*str)
+		str++;
+	return (str - start);
+}
+
+size_t	in(char *s, char c)
+{
+	while (*s)
+		if (c == *s++)
+			return (1);
+	return (0);
+}
