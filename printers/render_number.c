@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:32:57 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:56:18 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	pad(t_data *d, int len)
 	int	chars_written;
 
 	padding = calculate_padding(d->format.width, len);
-	chars_written = writenchar(' ', padding);
+	chars_written = putnchar(' ', padding);
 	if (chars_written != padding)
 		return (-1);
 	d->chars_written += chars_written;
@@ -53,24 +53,24 @@ int	print_right(t_data *d, t_numdata *numdata)
 {
 	if (numdata->spaces)
 	{
-		if (writenchar(' ', numdata->spaces) < 0)
+		if (putnchar(' ', numdata->spaces) < 0)
 			return (-1);
 		d->chars_written += numdata->spaces;
 	}
 	if (numdata->sign)
 	{
-		if (writenchar(numdata->sign, 1) < 0)
+		if (putnchar(numdata->sign, 1) < 0)
 			return (-1);
 		d->chars_written++;
 	}
 	if (numdata->prefix)
-		d->chars_written += writenstr(numdata->prefix, numdata->prefix_len);
-	if (writenchar('0', numdata->zeros) < 0)
+		d->chars_written += putnstr(numdata->prefix, numdata->prefix_len);
+	if (putnchar('0', numdata->zeros) < 0)
 		return (-1);
 	d->chars_written += numdata->zeros;
 	if (numdata->len)
 	{
-		if (writenstr(numdata->num, numdata->len) < 0)
+		if (putnstr(numdata->num, numdata->len) < 0)
 			return (-1);
 		d->chars_written += numdata->len;
 	}
@@ -81,24 +81,24 @@ int	print_left(t_data *d, t_numdata *numdata)
 {
 	if (numdata->sign)
 	{
-		if (writenchar(numdata->sign, 1) < 0)
+		if (putnchar(numdata->sign, 1) < 0)
 			return (-1);
 		d->chars_written++;
 	}
 	if (numdata->prefix)
-		d->chars_written += writenstr(numdata->prefix, numdata->prefix_len);
-	if (writenchar('0', numdata->zeros) < 0)
+		d->chars_written += putnstr(numdata->prefix, numdata->prefix_len);
+	if (putnchar('0', numdata->zeros) < 0)
 		return (-1);
 	d->chars_written += numdata->zeros;
 	if (numdata->len)
 	{
-		if (writenstr(numdata->num, numdata->len) < 0)
+		if (putnstr(numdata->num, numdata->len) < 0)
 			return (-1);
 		d->chars_written += numdata->len;
 	}
 	if (numdata->spaces)
 	{
-		if (writenchar(' ', numdata->spaces) < 0)
+		if (putnchar(' ', numdata->spaces) < 0)
 			return (-1);
 		d->chars_written += numdata->spaces;
 	}

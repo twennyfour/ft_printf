@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:52:12 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:54:51 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static int	inner_loop(t_data *d)
 	next = ft_strchr(d->fmt, '%');
 	while (next)
 	{
-		tmp = writenstr(d->fmt, next - d->fmt);
+		tmp = putnstr(d->fmt, next - d->fmt);
 		if (tmp < 0)
 			return (-1);
 		d->fmt = next;
@@ -67,7 +67,7 @@ static int	inner_loop(t_data *d)
 			break ;
 		next = ft_strchr(d->fmt, '%');
 	}
-	return (d->chars_written += writenstr(d->fmt, ft_strlen(d->fmt)), tmp);
+	return (d->chars_written += putnstr(d->fmt, ft_strlen(d->fmt)), tmp);
 }
 
 int	ft_printf(const char *fmt, ...)

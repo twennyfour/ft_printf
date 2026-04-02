@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:39:02 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:28:57 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:54:32 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ size_t	in(char *s, char c);
 size_t	ft_isdigit(int c);
 
 /* io */
-int		writenchar(char c, int n);
-int		writenstr(const char *s, int n);
+int		putnchar(char c, int n);
+int		putnstr(const char *s, int n);
 
 #endif

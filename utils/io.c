@@ -6,13 +6,13 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:49:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:33:14 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 14:54:08 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <utils.h>
 
-int	writenchar(char c, int n)
+int	putnchar(char c, int n)
 {
 	int	count;
 
@@ -26,7 +26,7 @@ int	writenchar(char c, int n)
 	return (count);
 }
 
-int	writenstr(const char *s, int n)
+int	putnstr(const char *s, int n)
 {
 	return (write(FD, s, n));
 }
