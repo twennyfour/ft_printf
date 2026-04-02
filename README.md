@@ -135,11 +135,11 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">#</td>
-        <td>Prepends the converted value of specifiers x and X with 0x or 0X, respectively, if the value is different than zero.</td>
+        <td>Prepends the converted value of specifiers <b>x</b> and <b>X</b> with 0x or 0X, respectively, if the value is different than zero.</td>
     </tr>
     <tr>
         <td align="center">0</td>
-        <td>Prepends the converted value of specifiers d, i, u, x and X with zeros instead of spaces. Ignored if the flag '-' is set or if precision is defined.</td>
+        <td>Prepends the converted value of specifiers <b>d</b>, <b>i</b>, <b>u</b>, <b>x</b> and <b>X</b> with zeros instead of spaces. Ignored if the flag '-' is set or if precision is defined.</td>
     </tr>
     <tr>
     	<th colspan=2><h3>Field width</h3></th>
@@ -202,33 +202,7 @@ This function supports several format specifiers, described below.
 
 <h3 id="overview">Overview</h3>
 
-The implementation of `ft_printf` is based on parsing the format string sequentially and handling each conversion specification individually. When a `%` character is encountered, the following characters are parsed to extract formatting flags, width, precision, and the corresponding specifier.
-
-<h3 id="parsing_strategy">Parsing Strategy</h3>
-
-The format string is processed character by character. Upon encountering a conversion specifier, the parser extracts:
-
-- Flags
-- Field width
-- Precision
-- Specifier
-
-Parsing stops once a valid specifier is found, and the collected information is stored in a struct to later be used to format the output. If no valid specifier is found, the format is outputted as a string.
-
-<h3 id="data_structures">Data Structures</h3>
-
-A [`structure`](./include/core.h) is used to store a parsed conversion specification. This structure contains fields for flags, width, precision, and the specifier itself.
-
-Additionally, a global [`structure`](./include/core.h) is used to maintain state between functions, storing the current position in the format string, the number of characters written, the list of arguments, and the instance of the conversion specification structure.
-
-<h3 id="formatting_logic">Formatting Logic</h3>
-
-Each specifier is handled by a dedicated function responsible for:
-
-- Converting the argument to the appropriate representation
-- Applying width and padding (spaces and zeros)
-- Handling alignment and flag interactions
-- Applying precision rules
+The implementation of `ft_printf` parses the format string sequentially and each conversion specification independently.
 
 <h3 id="project_structure">Project Structure</h3>
 
@@ -246,7 +220,7 @@ The following tree outlines the overall structure:
 │   ├── parser.h
 │   ├── printers.h
 │   └── utils.h
-├── Makefile              # Makefile
+├── Makefile              # build instructions
 ├── parser                # parsing of format string
 │   ├── parse_format.c
 │   └── parse_utils.c
@@ -265,6 +239,106 @@ The following tree outlines the overall structure:
     └── string.c
 ```
 
+<h3 id="parsing_strategy">Parsing Strategy</h3>
+
+The format string is written until the first occurrence of the character `%`. If it is encountered, the subsequent characters up to and including the specifier are parsed to extract:
+
+- Flags
+- Field width
+- Precision
+- Specifier
+
+Parsing stops once a valid specifier is found, and the collected information is stored in a struct for later use in formatting the output. \
+If no valid specifier is found, the behavior is considered undefined, according to the [C89 standard, Appendix A.6.2](https://port70.net/~nsz/c/c89/c89-draft.html#A.6.2). In this implementation, such cases cause the entire format string to be written as-is, and no further formatting is performed.
+
+<h3 id="data_structures">Data Structures</h3>
+
+A [`structure`](./include/core.h) is used to represent a parsed conversion specification. \
+It contains fields for each flag, as well as width, precision, and the specifier.
+
+```c
+typedef struct s_format
+{
+	int		minus;
+	int		zero;
+	int		hash;
+	int		plus;
+	int		space;
+	long	width;
+	long	precision;
+	char	spec;
+}			t_format;
+```
+
+Additionally, another [`structure`](./include/core.h) is used to maintain state across the formatting process. \
+It stores the current position in the format string, the number of characters written, the list of arguments, and an instance of the conversion specification structure.
+
+```c
+typedef struct s_data
+{
+	int			chars_written;
+	const char	*fmt;
+	va_list		args;
+	t_format	format;
+}	t_data;
+```
+
+For numeric conversions, a dedicated [`structure`](./include/printers.h) stores all information required for formatting. \
+This includes the string representation of the number, its length, sign information, padding information, and, for the `x`, `X` and `p` specifiers, the associated prefix and its length.
+
+```c
+typedef struct s_num
+{
+	char	*num;
+	int		len;
+	int		is_negative;
+	char	sign;
+	int		zeros;
+	int		spaces;
+	char	*prefix;
+	int		prefix_len;
+}			t_numdata;
+```
+
+<h3 id="formatting_logic">Formatting Logic</h3>
+
+Each specifier is handled by a dedicated function responsible for:
+
+- Converting the argument to the appropriate representation
+- Applying width and padding (spaces and zeros)
+- Handling alignment and flag interactions
+- Applying precision rules
+
+<h3 id="parsing_flow">Execution Flow</h3>
+
+```mermaid
+    flowchart TD;
+    A@{ shape: stadium, label: "Start" } --> B[Scan string]
+
+    B --> C{Found '%'?}
+    
+    C --> |No| J
+    C --> |Yes| E[Parse]
+
+    E --> I{Parse error?}
+
+    I -->|Yes| J[Write remaining of string]
+    I -->|No| K[Dispatch]
+
+    J --> END@{ shape: stadium, label: "End" }
+
+    K --> L{Dispatch error?}
+    L --> |Yes| J
+    L --> |No| M[Print]
+
+    M --> N{Print error?}
+
+    N --> |Yes| J
+    N --> |No| O[Write converted value]
+
+    O --> B
+```
+
 <h1 id="resources">Resources</h1>
 
 <h3 id="references">References</h3>
@@ -274,6 +348,7 @@ The following tree outlines the overall structure:
 - [printf format identifiers.](https://www.lix.polytechnique.fr/~liberti/public/computing/prog/c/C/FUNCTIONS/format.html)
 - [Secrets of “printf”](https://www.academia.edu/10297206/Secrets_of_printf_)
 - [Printf Format String Visualizer](https://zhxnlai.github.io/printf/#/)
+- [C89 standard](https://port70.net/~nsz/c/c89/c89-draft.html#4.9.6.1)
 
 <h3 id="llm_usage">LLM Usage</h3>
 
