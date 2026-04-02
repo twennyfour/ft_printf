@@ -112,7 +112,7 @@ The format specification is as follows:
   </tr>
 </table>
 
-The precision field is introduced by a `.` followed by a number or a `*`.
+The precision field is introduced by a `.`.
 
 The general format of a conversion specification is:
 
