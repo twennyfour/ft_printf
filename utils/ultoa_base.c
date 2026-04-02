@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 01:21:16 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 02:32:59 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 03:29:34 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,9 @@ char	*ultoa_base(unsigned long n, int base, int uppercase)
 	else
 		digits = "0123456789abcdef";
 	len = get_len(n, base);
-	str = malloc(len + 1);
+	str = ft_calloc(len + 1, sizeof(char *));
 	if (!str)
 		return (NULL);
-	str[len] = '\0';
 	while (len--)
 	{
 		str[len] = digits[n % base];

@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 00:04:26 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 03:23:29 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 static void	reset_format(t_data *d)
 {
-	ft_memset(&d->format, 0, sizeof(d->format));
+	ft_bzero(&d->format, sizeof(d->format));
 	d->format.precision = -1;
 }
 

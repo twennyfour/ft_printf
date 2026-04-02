@@ -6,16 +6,17 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 02:36:49 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 03:33:27 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 #include <utils.h>
+#include <stdlib.h>
 
 static int	init_signed(t_numdata *numdata, long n, t_data *d)
 {
-	ft_memset(numdata, 0, sizeof(t_numdata));
+	ft_bzero(numdata, sizeof(t_numdata));
 	numdata->is_negative = (n < 0);
 	if (numdata->is_negative)
 		numdata->sign = '-';
@@ -40,7 +41,7 @@ static int	init_unsigned(t_numdata *numdata, unsigned long n, t_data *d)
 {
 	d->format.plus = 0;
 	d->format.space = 0;
-	ft_memset(numdata, 0, sizeof(t_numdata));
+	ft_bzero(numdata, sizeof(t_numdata));
 	numdata->num = ultoa_base(n, 10, 0);
 	if (!numdata->num)
 		return (-1);

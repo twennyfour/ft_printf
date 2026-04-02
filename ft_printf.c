@@ -6,11 +6,10 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 00:52:11 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 03:21:43 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf.h>
 #include <utils.h>
 #include <parser.h>
 #include <dispatcher.h>
@@ -20,8 +19,6 @@ static void	init_data(t_data *d, const char *fmt)
 	d->fmt = fmt;
 	d->chars_written = 0;
 }
-
-#include <stdio.h>
 
 static int	test_loop(t_data *d)
 {

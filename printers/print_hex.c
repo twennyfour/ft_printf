@@ -1,21 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_xX.c                                         :+:      :+:    :+:   */
+/*   print_hex.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 02:08:13 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 02:54:34 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 03:34:24 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 #include <utils.h>
+#include <stdlib.h>
 
-static int	init_hex(t_numdata *numdata, unsigned long n, t_data *d, int uppercase)
+static int	init_hex(t_numdata *numdata, unsigned long n,
+					t_data *d, int uppercase)
 {
-	ft_memset(numdata, 0, sizeof(t_numdata));
+	ft_bzero(numdata, sizeof(t_numdata));
 	numdata->num = ultoa_base(n, 16, uppercase);
 	if (!numdata->num)
 		return (-1);

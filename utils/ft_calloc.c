@@ -6,11 +6,28 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 20:15:18 by mleitao           #+#    #+#             */
-/*   Updated: 2026/03/16 19:44:36 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 03:25:43 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include <utils.h>
+#include <stdlib.h>
+#include <stdint.h>
+
+static void	*ft_memset(void *s, int c, size_t n)
+{
+	unsigned char	*p;
+
+	p = (unsigned char *)s;
+	while (n--)
+		*p++ = c;
+	return (s);
+}
+
+void	ft_bzero(void *s, size_t n)
+{
+	ft_memset(s, 0, n);
+}
 
 void	*ft_calloc(size_t nmeb, size_t size)
 {
