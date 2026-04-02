@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 00:03:08 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/02 04:12:44 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 
 int		parse_format(t_data *d);
 
+/* parser utils */
 void	set_flags(t_data *d);
 void	set_width(t_data *d);
 void	set_precision(t_data *d);
