@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/03 01:57:13 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 02:56:55 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,7 @@ static int	dispatch(t_data *d)
 		return (print_xx(d, va_arg(d->args, unsigned int), 1));
 	else if (spec == 'p')
 		return (print_p(d, va_arg(d->args, void *)));
-	else
-		return (-1);
+	return (-1);
 }
 
 static int	inner_logic(t_data *d, char *next)
