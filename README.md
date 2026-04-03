@@ -206,12 +206,12 @@ This function supports several format specifiers, described below.
 
 <h3 id="overview">Overview</h3>
 
-The implementation of `ft_printf` parses the format string sequentially and each conversion specification independently.
+This implementation of `ft_printf` parses the format string sequentially and each conversion specification independently.
 
 <h3 id="project_structure">Project Structure</h3>
 
-The project is organized into modular components to separate [parsing](./parser/), [printing](./printers/) and [utility](./utils/) logic. \
-Each part of the implementation is isolated in its own directory to improve readability, maintainability, and scalability.
+This project is organized into modular components to separate [parsing](./parser/), [printing](./printers/) and [utility](./utils/) logic. \
+Each part of this implementation is isolated in its own directory to improve readability, maintainability, and scalability.
 
 The following tree outlines the overall structure:
 
