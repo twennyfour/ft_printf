@@ -255,7 +255,7 @@ The format string is written until the first occurrence of the character `%`. If
 - Specifier
 
 Parsing stops once a valid specifier is found, and the collected information is stored in a structure for later use in formatting the output. \
-If no valid specifier is found, the behavior is considered undefined, according to the [C89 standard, Appendix A.6.2](https://port70.net/~nsz/c/c89/c89-draft.html#A.6.2). In this implementation, such cases cause the entire format string to be written as-is, and no further formatting is performed.
+If no valid specifier is found, the behavior is considered undefined according to the [C89 standard, Appendix A.6.2](https://port70.net/~nsz/c/c89/c89-draft.html#A.6.2). This implementation adopts a permissive approach to such cases, where, similar to glibc, invalid sequences are printed as-is, and parsing continues.
 
 <h3 id="data_structures">Data Structures</h3>
 
@@ -309,31 +309,36 @@ typedef struct s_num
 <h3 id="execution_flow">Execution Flow</h3>
 
 ```mermaid
-    flowchart TD;
-    A@{ shape: stadium, label: "Start" } --> B[Scan string]
-
-    B --> C{Found '%'?}
+    flowchart LR;
+    start@{ shape: stadium, label: "Start" }
     
-    C --> |No| J
-    C --> |Yes| E[Parse]
+    start --> scan[Scan string]
 
-    E --> I{Parse error?}
+    scan --> found{Found '%'?}
+    
+    found --> |Yes| writeuntil[Write string up until '%']
+    found --> |No| writeentire[Write remaining of string]
 
-    I -->|Yes| J[Write remaining of string]
-    I -->|No| K[Dispatch]
+    writeuntil --> |OK| parse
+    writeuntil --> |ERROR| FAILEND
+    
+    writeentire --> |OK| SUCCEND
+    writeentire --> |ERROR| FAILEND
+    
+    parse --> |OK| dispatch[Dispatch]
+    parse --> |ERROR| writepercent[Write '%']
 
-    J --> END@{ shape: stadium, label: "End" }
+    writepercent --> |OK| scan
+    writepercent --> |ERROR| FAILEND
 
-    K --> L{Dispatch error?}
-    L --> |Yes| J
-    L --> |No| M[Print]
+    dispatch --> |OK| print[Print format]
+    dispatch --> |ERROR| FAILEND
 
-    M --> N{Print error?}
+    print --> |OK| scan
+    print --> |ERROR| FAILEND
 
-    N --> |Yes| J
-    N --> |No| O[Write converted value]
-
-    O --> B
+    SUCCEND@{ shape: stadium, label: "Successful exit" }
+    FAILEND@{ shape: stadium, label: "Failure exit" }
 ```
 
 <h1 id="resources">Resources</h1>
