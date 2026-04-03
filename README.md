@@ -52,12 +52,6 @@ Command | Description
    cc main.c -Ipath/to/header -Lpath/to/library -lftprintf
    ```
 
-   Or explicitly:
-
-   ```bash
-   cc main.c libftprintf.a
-   ```
-
 <h3 id="example-usage">Example Usage</h3>
 
 Example program `main.c`:
