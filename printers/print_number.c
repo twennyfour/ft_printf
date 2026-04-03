@@ -6,14 +6,14 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/03 01:07:14 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 01:15:33 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <printers.h>
 #include <utils.h>
 
-int	print_formatted(t_data *d, t_numdata *n, int left_align)
+static int	print_formatted(t_data *d, t_numdata *n, int left_align)
 {
 	if (!left_align)
 		if (print_spaces(d, n) < 0)
