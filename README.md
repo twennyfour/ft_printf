@@ -37,7 +37,7 @@ Command | Description
    git clone ssh://git@codeberg.org/6times7/ft_printf.git
    ```
 
-2. Build it:
+2. Build the library:
    ```bash
    make -C ft_printf
    ```
