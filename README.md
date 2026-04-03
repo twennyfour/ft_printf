@@ -6,7 +6,7 @@ A custom implementation of the C standard library `printf` function, supporting 
 
 Built as a static library (```libftprintf.a```) for easy integration into various C projects.
 
-<h3 id="prototype">Function Prototype</h3>
+<h3 id="prototype">Prototype</h3>
 
 This implementation aims to replicate the behavior of the standard `printf` function.
 
