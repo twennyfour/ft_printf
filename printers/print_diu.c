@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 17:51:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:32:26 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 00:51:56 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,68 +14,68 @@
 #include <utils.h>
 #include <stdlib.h>
 
-static int	init_signed(t_numdata *numdata, long n, t_data *d)
+static int	init_signed(t_data *d, t_numdata *n, long nb)
 {
-	ft_bzero(numdata, sizeof(t_numdata));
-	numdata->is_negative = (n < 0);
-	if (numdata->is_negative)
-		numdata->sign = '-';
+	ft_bzero(n, sizeof(t_numdata));
+	n->is_negative = (nb < 0);
+	if (n->is_negative)
+		n->sign = '-';
 	else if (d->format.plus)
-		numdata->sign = '+';
+		n->sign = '+';
 	else if (d->format.space)
-		numdata->sign = ' ';
-	if (numdata->is_negative)
-		numdata->num = ltoa(-n);
+		n->sign = ' ';
+	if (n->is_negative)
+		n->num = ltoa(-nb);
 	else
-		numdata->num = ltoa(n);
-	if (!numdata->num)
+		n->num = ltoa(nb);
+	if (!n->num)
 		return (-1);
-	if (!d->format.precision && !n)
-		numdata->len = 0;
+	if (!d->format.precision && !nb)
+		n->len = 0;
 	else
-		numdata->len = ft_strlen(numdata->num);
+		n->len = ft_strlen(n->num);
 	return (0);
 }
 
-static int	init_unsigned(t_numdata *numdata, unsigned long n, t_data *d)
+static int	init_unsigned(t_data *d, t_numdata *n, unsigned long nb)
 {
 	d->format.plus = 0;
 	d->format.space = 0;
-	ft_bzero(numdata, sizeof(t_numdata));
-	numdata->num = ultoa_base(n, 10, 0);
-	if (!numdata->num)
+	ft_bzero(n, sizeof(t_numdata));
+	n->num = ultoa_base(nb, 10, 0);
+	if (!n->num)
 		return (-1);
-	if (!d->format.precision && !n)
-		numdata->len = 0;
+	if (!d->format.precision && !nb)
+		n->len = 0;
 	else
-		numdata->len = ft_strlen(numdata->num);
+		n->len = ft_strlen(n->num);
 	return (0);
 }
 
-int	print_diu(t_data *d, long n, int is_signed)
+int	print_diu(t_data *d, long nb, int is_signed)
 {
-	t_numdata	numdata;
+	t_numdata	n;
 
 	if (is_signed)
 	{
-		if (init_signed(&numdata, n, d))
+		if (init_signed(d, &n, nb))
 			return (-1);
 	}
 	else
 	{
-		if (init_unsigned(&numdata, n, d))
+		if (init_unsigned(d, &n, nb))
 			return (-1);
 	}
-	compute_padding(&numdata, d);
+	calculate_padding(d, &n);
 	if (d->format.minus)
 	{
-		if (print_left(d, &numdata) < 0)
-			return (free(numdata.num), -1);
+		if (print_left(d, &n) < 0)
+			return (free(n.num), -1);
 	}
 	else
 	{
-		if (print_right(d, &numdata) < 0)
-			return (free(numdata.num), -1);
+		if (print_right(d, &n) < 0)
+			return (free(n.num), -1);
 	}
-	return (free(numdata.num), 0);
+	return (free(n.num), 0);
 }

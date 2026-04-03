@@ -217,29 +217,31 @@ The following tree outlines the overall structure:
 
 ```
 .
-├── ft_printf.c           # main entry point
-├── include               # header files (interfaces and shared definitions)
+├── ft_printf.c				# main entry point
+├── include					# interfaces and shared definitions
 │   ├── core.h
 │   ├── ft_printf.h
 │   ├── parser.h
 │   ├── printers.h
 │   └── utils.h
-├── Makefile              # build instructions
-├── parser                # parsing of format string
+├── Makefile				# build commands
+├── parser					# parsing of format string
 │   ├── parse_format.c
 │   └── parse_utils.c
-├── printers              # conversion handlers (printing logic)
+├── printers				# convertion handlers
+│   ├── format_number.c
+│   ├── format_padding.c
 │   ├── print_c.c
 │   ├── print_diu.c
 │   ├── print_hex.c
-│   ├── print_s.c
-│   └── render_number.c
+│   ├── print_number.c
+│   └── print_s.c
 ├── README.md
-└── utils                 # helper functions
+└── utils					# helper functions
     ├── char.c
-    ├── convert.c
     ├── io.c
     ├── memory.c
+    ├── numbers.c
     └── string.c
 ```
 
@@ -252,7 +254,7 @@ The format string is written until the first occurrence of the character `%`. If
 - Precision
 - Specifier
 
-Parsing stops once a valid specifier is found, and the collected information is stored in a struct for later use in formatting the output. \
+Parsing stops once a valid specifier is found, and the collected information is stored in a structure for later use in formatting the output. \
 If no valid specifier is found, the behavior is considered undefined, according to the [C89 standard, Appendix A.6.2](https://port70.net/~nsz/c/c89/c89-draft.html#A.6.2). In this implementation, such cases cause the entire format string to be written as-is, and no further formatting is performed.
 
 <h3 id="data_structures">Data Structures</h3>

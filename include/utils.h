@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:39:02 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:54:32 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 00:49:37 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,6 @@
 # include <unistd.h>
 
 # define FD 1
-
-/* converters */
-char	*ltoa(long n);
-char	*ultoa_base(unsigned long n, int base, int uppercase);
 
 /* memory */
 void	*ft_calloc(size_t nmemb, size_t size);
@@ -32,6 +28,10 @@ size_t	in(char *s, char c);
 
 /* char */
 size_t	ft_isdigit(int c);
+
+/* numbers */
+char	*ltoa(long n);
+char	*ultoa_base(unsigned long n, int base, int uppercase);
 
 /* io */
 int		putnchar(char c, int n);

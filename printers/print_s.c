@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:55:22 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 00:42:43 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,13 @@ int	print_s(t_data *d, char *str)
 	if (d->format.precision >= 0 && d->format.precision < len)
 		len = d->format.precision;
 	if (!d->format.minus)
-		if (pad(d, len) < 0)
+		if (apply_width(d, len) < 0)
 			return (-1);
 	if (putnstr(str, len) < 0)
 		return (-1);
 	d->chars_written += len;
 	if (d->format.minus)
-		if (pad(d, len) < 0)
+		if (apply_width(d, len) < 0)
 			return (-1);
 	return (0);
 }

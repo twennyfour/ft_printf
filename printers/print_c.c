@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:55:09 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 00:43:03 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ int	print_c(t_data *d, char c)
 		return (0);
 	}
 	if (!d->format.minus)
-		if (pad(d, 1) < 0)
+		if (apply_width(d, 1) < 0)
 			return (-1);
 	if (putnchar(c, 1) != 1)
 		return (-1);
 	d->chars_written++;
 	if (d->format.minus)
-		if (pad(d, 1) < 0)
+		if (apply_width(d, 1) < 0)
 			return (-1);
 	return (0);
 }
