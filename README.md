@@ -313,7 +313,7 @@ typedef struct s_num
     found --> |Yes| writeuntil[Write string up until '%']
     found --> |No| writeentire[Write remaining of string]
 
-    writeuntil --> |OK| parse
+    writeuntil --> |OK| parse[Parse]
     writeuntil --> |ERROR| FAILEND
     
     writeentire --> |OK| SUCCEND
