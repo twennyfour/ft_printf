@@ -255,7 +255,7 @@ The format string is processed until the first occurrence of the character `%`. 
 - Specifier
 
 Parsing stops once a valid specifier is found, and the collected information is stored in a structure for later use in formatting the output. \
-If no valid specifier is found, the behavior is considered undefined according to the [C89 standard, Appendix A.6.2](https://port70.net/~nsz/c/c89/c89-draft.html#A.6.2). This implementation adopts a permissive approach to such cases, where, similar to glibc, invalid sequences are printed as-is, and parsing continues.
+If no valid specifier is found, the behavior is considered undefined according to the [C89 standard, Appendix A.6.2](https://port70.net/~nsz/c/c89/c89-draft.html#A.6.2). This implementation adopts a permissive approach to such cases: invalid sequences are printed as-is and parsing continues.
 
 <h3 id="data_structures">Data Structures</h3>
 
