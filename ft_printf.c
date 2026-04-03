@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:54:51 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/03 01:57:13 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,28 +46,44 @@ static int	dispatch(t_data *d)
 		return (-1);
 }
 
+static int	inner_logic(t_data *d, char *next)
+{
+	int	written;
+
+	written = putnstr(d->fmt, next - d->fmt);
+	if (written < 0)
+		return (-1);
+	d->chars_written += written;
+	d->fmt = next;
+	if (parse_format(d) < 0)
+	{
+		if (putnstr(d->fmt++, 1) < 0)
+			return (-1);
+		d->chars_written++;
+		return (0);
+	}
+	if (dispatch(d) < 0)
+		return (-1);
+	return (0);
+}
+
 static int	inner_loop(t_data *d)
 {
 	char	*next;
-	int		tmp;
+	int		written;
 
-	next = ft_strchr(d->fmt, '%');
-	while (next)
+	while (1)
 	{
-		tmp = putnstr(d->fmt, next - d->fmt);
-		if (tmp < 0)
-			return (-1);
-		d->fmt = next;
-		d->chars_written += tmp;
-		tmp = parse_format(d);
-		if (tmp)
-			break ;
-		tmp = dispatch(d);
-		if (tmp)
-			break ;
 		next = ft_strchr(d->fmt, '%');
+		if (!next)
+			break ;
+		if (inner_logic(d, next) < 0)
+			return (-1);
 	}
-	return (d->chars_written += putnstr(d->fmt, ft_strlen(d->fmt)), tmp);
+	written = putnstr(d->fmt, ft_strlen(d->fmt));
+	if (written < 0)
+		return (-1);
+	return (d->chars_written += written, 0);
 }
 
 int	ft_printf(const char *fmt, ...)
