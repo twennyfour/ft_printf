@@ -139,11 +139,11 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">#</td>
-        <td>Prepends the converted value of specifiers <b>x</b> and <b>X</b> with 0x or 0X, respectively, if the value is different than zero.</td>
+        <td>Prepends the converted value for specifiers <b>x</b> and <b>X</b> with 0x or 0X, respectively, if the value is different than zero.</td>
     </tr>
     <tr>
         <td align="center">0</td>
-        <td>Prepends the converted value of specifiers <b>d</b>, <b>i</b>, <b>u</b>, <b>x</b> and <b>X</b> with zeros instead of spaces. Ignored if the flag '-' is set or if precision is defined.</td>
+        <td>Prepends the converted value for specifiers <b>d</b>, <b>i</b>, <b>u</b>, <b>x</b> and <b>X</b> with zeros instead of spaces. Ignored if the flag '-' is set or if precision is defined.</td>
     </tr>
     <tr>
     	<th colspan=2><h3>Field width</h3></th>
@@ -186,7 +186,7 @@ This function supports several format specifiers, described below.
     </tr>
     <tr>
         <td align="center">p</td>
-        <td>Writes an implementation-defined character sequence defining a pointer address.</td>
+        <td>Writes an implementation-defined character sequence representing a pointer address.</td>
     </tr>
     <tr>
         <td align="center">d or i</td>
@@ -228,7 +228,7 @@ The following tree outlines the overall structure:
 ├── parser					# parsing of format string
 │   ├── parse_format.c
 │   └── parse_utils.c
-├── printers				# convertion handlers
+├── printers				# conversion handlers
 │   ├── format_number.c
 │   ├── format_padding.c
 │   ├── print_c.c
@@ -247,7 +247,7 @@ The following tree outlines the overall structure:
 
 <h3 id="parsing_strategy">Parsing Strategy</h3>
 
-The format string is written until the first occurrence of the character `%`. If it is encountered, all subsequent characters up to the specifier are parsed to extract:
+The format string is processed until the first occurrence of the character `%`. If it is encountered, all subsequent characters up to the specifier are parsed to extract:
 
 - Flags
 - Field width
