@@ -242,8 +242,6 @@ The following tree outlines the overall structure:
     └── string.c
 ```
 
-```
-```
 
 <h3 id="parsing_strategy">Parsing Strategy</h3>
 
