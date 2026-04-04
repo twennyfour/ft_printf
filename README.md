@@ -211,15 +211,18 @@ The following tree outlines the overall structure:
 
 ```
 .
-├── ft_printf.c				# main entry point
-├── include					# interfaces and shared definitions
+├── dispatcher				# route specifiers to printers
+│   └── dispatch.c
+├── ft_printf.c				# main ft_printf point
+├── include					# shared headers and prototypes
 │   ├── core.h
+│   ├── dispatcher.h
 │   ├── ft_printf.h
 │   ├── parser.h
 │   ├── printers.h
 │   └── utils.h
-├── Makefile				# build commands
-├── parser					# parsing of format string
+├── Makefile
+├── parser					# parse format string
 │   ├── parse_format.c
 │   └── parse_utils.c
 ├── printers				# conversion handlers
@@ -237,6 +240,9 @@ The following tree outlines the overall structure:
     ├── memory.c
     ├── numbers.c
     └── string.c
+```
+
+```
 ```
 
 <h3 id="parsing_strategy">Parsing Strategy</h3>
