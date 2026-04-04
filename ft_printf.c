@@ -6,43 +6,19 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/03 02:56:55 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/04 03:23:31 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <core.h>
 #include <utils.h>
 #include <parser.h>
-#include <printers.h>
+#include <dispatcher.h>
 
 static void	init_data(t_data *d, const char *fmt)
 {
 	d->fmt = fmt;
 	d->chars_written = 0;
-}
-
-static int	dispatch(t_data *d)
-{
-	char	spec;
-
-	spec = d->format.spec;
-	if (spec == 'c')
-		return (print_c(d, va_arg(d->args, int)));
-	else if (spec == 's')
-		return (print_s(d, va_arg(d->args, char *)));
-	else if (spec == '%')
-		return (print_c(d, spec));
-	else if (spec == 'd' || spec == 'i')
-		return (print_diu(d, (long)va_arg(d->args, int), 1));
-	else if (spec == 'u')
-		return (print_diu(d, (unsigned long)va_arg(d->args, unsigned int), 0));
-	else if (spec == 'x')
-		return (print_xx(d, va_arg(d->args, unsigned int), 0));
-	else if (spec == 'X')
-		return (print_xx(d, va_arg(d->args, unsigned int), 1));
-	else if (spec == 'p')
-		return (print_p(d, va_arg(d->args, void *)));
-	return (-1);
 }
 
 static int	inner_logic(t_data *d, char *next)
