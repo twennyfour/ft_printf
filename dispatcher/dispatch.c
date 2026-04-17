@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 03:21:25 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/04 03:21:43 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/17 17:38:04 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	dispatch(t_data *d)
 	else if (spec == 's')
 		return (print_s(d, va_arg(d->args, char *)));
 	else if (spec == '%')
-		return (print_c(d, spec));
+		return (print_percent(d));
 	else if (spec == 'd' || spec == 'i')
 		return (print_diu(d, (long)va_arg(d->args, int), 1));
 	else if (spec == 'u')
