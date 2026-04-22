@@ -24,10 +24,22 @@ OBJ_DIR				= obj
 #============================#
 
 SRCS				= ft_printf.c \
-					  $(wildcard $(UTILS_DIR)/*.c) \
-					  $(wildcard $(PARSER_DIR)/*.c) \
-					  $(wildcard $(PRINTERS_DIR)/*.c) \
-					  $(wildcard $(DISPATCHER_DIR)/*.c)
+					  $(UTILS_DIR)/char.c \
+					  $(UTILS_DIR)/io.c \
+					  $(UTILS_DIR)/memory.c \
+					  $(UTILS_DIR)/numbers.c \
+					  $(UTILS_DIR)/string.c \
+					  $(PARSER_DIR)/parse_format.c \
+					  $(PARSER_DIR)/parse_utils.c \
+					  $(PRINTERS_DIR)/format_number.c \
+					  $(PRINTERS_DIR)/format_padding.c \
+					  $(PRINTERS_DIR)/print_c.c \
+					  $(PRINTERS_DIR)/print_diu.c \
+					  $(PRINTERS_DIR)/print_hex.c \
+					  $(PRINTERS_DIR)/print_number.c \
+					  $(PRINTERS_DIR)/print_percent.c \
+					  $(PRINTERS_DIR)/print_s.c \
+					  $(DISPATCHER_DIR)/dispatch.c
 
 OBJS				= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
