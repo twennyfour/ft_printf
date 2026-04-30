@@ -1,51 +1,31 @@
-#============================#
-#         VARIABLES          #
-#============================#
+NAME				:= libftprintf.a
 
-NAME				= libftprintf.a
+SRC_DIR				:= src
+INC_DIR				:= include
+OBJ_DIR				:= build
 
-CC					= cc
-CFLAGS				= -Wall -Wextra -Werror -I$(INCLUDE_DIR)
+CC					:= cc
+CFLAGS				:= -Wall -Wextra -Werror -I$(INC_DIR)
 
-INCLUDE_DIR			= include
+SRCS				:= ft_printf.c					\
+					   utils/char.c					\
+					   utils/io.c					\
+					   utils/memory.c				\
+					   utils/numbers.c				\
+					   utils/string.c				\
+					   parser/parse_format.c		\
+					   parser/parse_utils.c			\
+					   printers/format_number.c		\
+					   printers/format_padding.c	\
+					   printers/print_c.c			\
+					   printers/print_diu.c			\
+					   printers/print_hex.c			\
+					   printers/print_number.c		\
+					   printers/print_percent.c		\
+					   printers/print_s.c			\
+					   dispatcher/dispatch.c
 
-#============================#
-#        DIRECTORIES         #
-#============================#
-
-UTILS_DIR			= utils
-PARSER_DIR			= parser
-PRINTERS_DIR		= printers
-DISPATCHER_DIR		= dispatcher
-OBJ_DIR				= obj
-
-#============================#
-#        SOURCE FILES        #
-#============================#
-
-SRCS				= ft_printf.c \
-					  $(UTILS_DIR)/char.c \
-					  $(UTILS_DIR)/io.c \
-					  $(UTILS_DIR)/memory.c \
-					  $(UTILS_DIR)/numbers.c \
-					  $(UTILS_DIR)/string.c \
-					  $(PARSER_DIR)/parse_format.c \
-					  $(PARSER_DIR)/parse_utils.c \
-					  $(PRINTERS_DIR)/format_number.c \
-					  $(PRINTERS_DIR)/format_padding.c \
-					  $(PRINTERS_DIR)/print_c.c \
-					  $(PRINTERS_DIR)/print_diu.c \
-					  $(PRINTERS_DIR)/print_hex.c \
-					  $(PRINTERS_DIR)/print_number.c \
-					  $(PRINTERS_DIR)/print_percent.c \
-					  $(PRINTERS_DIR)/print_s.c \
-					  $(DISPATCHER_DIR)/dispatch.c
-
-OBJS				= $(SRCS:%.c=$(OBJ_DIR)/%.o)
-
-#============================#
-#           RULES            #
-#============================#
+OBJS				:= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 all: $(NAME)
 
@@ -54,7 +34,7 @@ bonus: all
 $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
-$(OBJ_DIR)/%.o: %.c
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 

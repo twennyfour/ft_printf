@@ -1,32 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   io.c                                               :+:      :+:    :+:   */
+/*   print_percent.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mleitao <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/30 17:49:31 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:54:08 by mleitao          ###   ########.fr       */
+/*   Created: 2026/04/17 17:33:54 by mleitao           #+#    #+#             */
+/*   Updated: 2026/04/30 15:07:33 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <utils.h>
+#include "printers.h"
+#include "utils.h"
 
-int	putnchar(char c, int n)
+int	print_percent(t_data *d)
 {
-	int	count;
+	int	chars_written;
 
-	count = 0;
-	while (n--)
-	{
-		if (write(FD, &c, 1) < 0)
-			return (-1);
-		count++;
-	}
-	return (count);
-}
-
-int	putnstr(const char *s, int n)
-{
-	return (write(FD, s, n));
+	chars_written = putnchar('%', 1);
+	if (chars_written < 0)
+		return (-1);
+	d->chars_written += chars_written;
+	return (0);
 }

@@ -6,14 +6,14 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 03:20:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/04 03:21:05 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/30 15:04:16 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef DISPATCHER_H
 # define DISPATCHER_H
 
-# include <core.h>
+# include "core.h"
 
 int	dispatch(t_data *d);
 

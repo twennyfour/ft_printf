@@ -1,41 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   string.c                                           :+:      :+:    :+:   */
+/*   print_c.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/02 03:54:37 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:33:21 by mleitao          ###   ########.fr       */
+/*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
+/*   Updated: 2026/04/30 15:06:37 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <utils.h>
-#include <stddef.h>
+#include "printers.h"
+#include "utils.h"
 
-char	*ft_strchr(const char *s, int c)
+int	print_c(t_data *d, char c)
 {
-	while (*s && *s != (char)c)
-		s++;
-	if (!*s && c)
-		return (NULL);
-	return ((char *)s);
-}
-
-size_t	ft_strlen(const char *str)
-{
-	const char	*start;
-
-	start = str;
-	while (*str)
-		str++;
-	return (str - start);
-}
-
-size_t	in(char *s, char c)
-{
-	while (*s)
-		if (c == *s++)
-			return (1);
+	if (!d->format.minus)
+		if (apply_width(d, 1) < 0)
+			return (-1);
+	if (putnchar(c, 1) != 1)
+		return (-1);
+	d->chars_written++;
+	if (d->format.minus)
+		if (apply_width(d, 1) < 0)
+			return (-1);
 	return (0);
 }

@@ -6,12 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:11:57 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:32:09 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/30 15:05:43 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <parser.h>
-#include <utils.h>
+#include "parser.h"
+#include "utils.h"
 
 void	set_flags(t_data *d)
 {

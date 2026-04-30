@@ -6,14 +6,14 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/02 14:28:19 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/30 15:04:30 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSER_H
 # define PARSER_H
 
-# include <core.h>
+# include "core.h"
 
 int		parse_format(t_data *d);
 

@@ -209,12 +209,9 @@ Each part of this implementation is isolated in its own directory to improve rea
 
 The following tree outlines the overall structure:
 
-```
+```bash
 .
-├── dispatcher				# route specifiers to printers
-│   └── dispatch.c
-├── ft_printf.c				# main ft_printf point
-├── include					# shared headers and prototypes
+├── include
 │   ├── core.h
 │   ├── dispatcher.h
 │   ├── ft_printf.h
@@ -222,26 +219,30 @@ The following tree outlines the overall structure:
 │   ├── printers.h
 │   └── utils.h
 ├── Makefile
-├── parser					# parse format string
-│   ├── parse_format.c
-│   └── parse_utils.c
-├── printers				# conversion handlers
-│   ├── format_number.c
-│   ├── format_padding.c
-│   ├── print_c.c
-│   ├── print_diu.c
-│   ├── print_hex.c
-│   ├── print_number.c
-│   └── print_s.c
 ├── README.md
-└── utils					# helper functions
-    ├── char.c
-    ├── io.c
-    ├── memory.c
-    ├── numbers.c
-    └── string.c
+└── src
+    ├── dispatcher
+    │   └── dispatch.c
+    ├── ft_printf.c
+    ├── parser
+    │   ├── parse_format.c
+    │   └── parse_utils.c
+    ├── printers
+    │   ├── format_number.c
+    │   ├── format_padding.c
+    │   ├── print_c.c
+    │   ├── print_diu.c
+    │   ├── print_hex.c
+    │   ├── print_number.c
+    │   ├── print_percent.c
+    │   └── print_s.c
+    └── utils
+        ├── char.c
+        ├── io.c
+        ├── memory.c
+        ├── numbers.c
+        └── string.c
 ```
-
 
 <h3 id="parsing_strategy">Parsing Strategy</h3>
 

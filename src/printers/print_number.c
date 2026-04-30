@@ -6,12 +6,12 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/03 01:15:33 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/04/30 15:07:22 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <printers.h>
-#include <utils.h>
+#include "printers.h"
+#include "utils.h"
 
 static int	print_formatted(t_data *d, t_numdata *n, int left_align)
 {
