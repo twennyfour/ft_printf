@@ -26,8 +26,8 @@ int	ft_printf(const char *fmt, ...);
 Command | Description
 --|--
 `make`, `make all`, `make libftprintf.a`, `make bonus` | Build the `libftprintf.a` static library
-`make clean` |  Remove the `obj/` directory
-`make fclean` | Remove the `obj/` directory and the library
+`make clean` |  Remove the `build/` directory
+`make fclean` | Remove the `build/` directory and the library
 `make re` | Rebuild the library (equivalent to `make fclean` followed by `make`)
 
 <h3 id="usage">Usage</h3>
