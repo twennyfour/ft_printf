@@ -7,23 +7,23 @@ OBJ_DIR				:= build
 CC					:= cc
 CFLAGS				:= -Wall -Wextra -Werror -I$(INC_DIR)
 
-SRCS				:= ft_printf.c					\
-					   utils/char.c					\
-					   utils/io.c					\
-					   utils/memory.c				\
-					   utils/numbers.c				\
-					   utils/string.c				\
-					   parser/parse_format.c		\
-					   parser/parse_utils.c			\
-					   printers/format_number.c		\
-					   printers/format_padding.c	\
-					   printers/print_c.c			\
-					   printers/print_diu.c			\
-					   printers/print_hex.c			\
-					   printers/print_number.c		\
-					   printers/print_percent.c		\
-					   printers/print_s.c			\
-					   dispatcher/dispatch.c
+SRCS				:= ft_printf.c						\
+					   utils/char.c						\
+					   utils/io.c						\
+					   utils/memory.c					\
+					   utils/numbers.c					\
+					   utils/string.c					\
+					   parser/parse_format_bonus.c		\
+					   parser/parse_utils_bonus.c		\
+					   printers/format_number_bonus.c	\
+					   printers/format_padding_bonus.c	\
+					   printers/print_c_bonus.c			\
+					   printers/print_diu_bonus.c		\
+					   printers/print_hex_bonus.c		\
+					   printers/print_number_bonus.c	\
+					   printers/print_percent_bonus.c	\
+					   printers/print_s_bonus.c			\
+					   dispatcher/dispatch_bonus.c
 
 OBJS				:= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 

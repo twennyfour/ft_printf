@@ -6,14 +6,14 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 01:31:08 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:03:52 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 00:51:35 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "core.h"
+#include "core_bonus.h"
+#include "dispatcher_bonus.h"
+#include "parser_bonus.h"
 #include "utils.h"
-#include "parser.h"
-#include "dispatcher.h"
 
 static void	init_data(t_data *d, const char *fmt)
 {
@@ -63,8 +63,8 @@ static int	inner_loop(t_data *d)
 
 int	ft_printf(const char *fmt, ...)
 {
-	t_data		d;
-	int			error;
+	t_data	d;
+	int		error;
 
 	init_data(&d, fmt);
 	va_start(d.args, fmt);

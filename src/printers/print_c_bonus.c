@@ -1,35 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_s.c                                          :+:      :+:    :+:   */
+/*   print_c_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:07:45 by mleitao          ###   ########.fr       */
+/*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
+/*   Updated: 2026/05/02 01:02:18 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printers.h"
+#include "printers_bonus.h"
 #include "utils.h"
 
-int	print_s(t_data *d, char *str)
+int	print_c(t_data *d, char c)
 {
-	int	len;
-
-	if (!str)
-		str = "(null)";
-	len = ft_strlen(str);
-	if (d->format.precision >= 0 && d->format.precision < len)
-		len = d->format.precision;
 	if (!d->format.minus)
-		if (apply_width(d, len) < 0)
+		if (apply_width(d, 1) < 0)
 			return (-1);
-	if (putnstr(str, len) < 0)
+	if (putnchar(c, 1) != 1)
 		return (-1);
-	d->chars_written += len;
+	d->chars_written++;
 	if (d->format.minus)
-		if (apply_width(d, len) < 0)
+		if (apply_width(d, 1) < 0)
 			return (-1);
 	return (0);
 }

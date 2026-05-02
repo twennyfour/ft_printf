@@ -1,21 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_hex.c                                        :+:      :+:    :+:   */
+/*   print_hex_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 02:08:13 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:07:09 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 01:02:28 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printers.h"
+#include "printers_bonus.h"
 #include "utils.h"
 #include <stdlib.h>
 
-static int	init_hex(t_data *d, t_numdata *n,
-					unsigned long nb, int uppercase)
+static int	init_hex(t_data *d, t_numdata *n, unsigned long nb, int uppercase)
 {
 	ft_bzero(n, sizeof(t_numdata));
 	n->num = ultoa_base(nb, 16, uppercase);

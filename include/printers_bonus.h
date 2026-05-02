@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   printers.h                                         :+:      :+:    :+:   */
+/*   printers_bonus.h                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:35:58 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:04:40 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 00:47:18 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PRINTERS_H
-# define PRINTERS_H
+#ifndef PRINTERS_BONUS_H
+# define PRINTERS_BONUS_H
 
-# include "core.h"
+# include "core_bonus.h"
 
 typedef struct s_num
 {

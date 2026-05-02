@@ -1,17 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_number.c                                     :+:      :+:    :+:   */
+/*   print_number_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/31 01:40:51 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:07:22 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 01:02:32 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printers.h"
-#include "utils.h"
+#include "printers_bonus.h"
 
 static int	print_formatted(t_data *d, t_numdata *n, int left_align)
 {

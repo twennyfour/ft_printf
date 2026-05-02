@@ -211,31 +211,32 @@ The following tree outlines the overall structure:
 
 ```bash
 .
+├── compile_flags.txt
 ├── include
-│   ├── core.h
-│   ├── dispatcher.h
+│   ├── core_bonus.h
+│   ├── dispatcher_bonus.h
 │   ├── ft_printf.h
-│   ├── parser.h
-│   ├── printers.h
+│   ├── parser_bonus.h
+│   ├── printers_bonus.h
 │   └── utils.h
 ├── Makefile
 ├── README.md
 └── src
     ├── dispatcher
-    │   └── dispatch.c
+    │   └── dispatch_bonus.c
     ├── ft_printf.c
     ├── parser
-    │   ├── parse_format.c
-    │   └── parse_utils.c
+    │   ├── parse_format_bonus.c
+    │   └── parse_utils_bonus.c
     ├── printers
-    │   ├── format_number.c
-    │   ├── format_padding.c
-    │   ├── print_c.c
-    │   ├── print_diu.c
-    │   ├── print_hex.c
-    │   ├── print_number.c
-    │   ├── print_percent.c
-    │   └── print_s.c
+    │   ├── format_number_bonus.c
+    │   ├── format_padding_bonus.c
+    │   ├── print_c_bonus.c
+    │   ├── print_diu_bonus.c
+    │   ├── print_hex_bonus.c
+    │   ├── print_number_bonus.c
+    │   ├── print_percent_bonus.c
+    │   └── print_s_bonus.c
     └── utils
         ├── char.c
         ├── io.c
@@ -258,7 +259,7 @@ If no valid specifier is found, the behavior is considered undefined according t
 
 <h3 id="data_structures">Data Structures</h3>
 
-A [structure](./include/core.h) is used to represent a parsed conversion specification. \
+A [structure](./include/core_bonus.h) is used to represent a parsed conversion specification. \
 It contains fields for each flag, as well as width, precision, and the specifier.
 
 ```c
@@ -275,7 +276,7 @@ typedef struct s_format
 }			t_format;
 ```
 
-Additionally, another [structure](./include/core.h) is used to maintain state across the formatting process. \
+Additionally, another [structure](./include/core_bonus.h) is used to maintain state across the formatting process. \
 It stores the current position in the format string, the number of characters written, the list of arguments, and an instance of the conversion specification structure.
 
 ```c
@@ -288,7 +289,7 @@ typedef struct s_data
 }	t_data;
 ```
 
-For numeric conversions, a dedicated [structure](./include/printers.h) stores all information required for formatting. \
+For numeric conversions, a dedicated [structure](./include/printers_bonus.h) stores all information required for formatting. \
 This includes the string representation of the number, its length, sign information, padding information, and, for the `x`, `X` and `p` specifiers, the associated prefix and its length.
 
 ```c

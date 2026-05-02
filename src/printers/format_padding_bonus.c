@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   format_padding.c                                   :+:      :+:    :+:   */
+/*   format_padding_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/03 00:28:09 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:06:21 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 00:52:14 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "printers_bonus.h"
 #include "utils.h"
-#include "printers.h"
 
 int	calculate_width(int width, int len)
 {
@@ -39,8 +39,7 @@ void	calculate_padding(t_data *d, t_numdata *n)
 
 	if (d->format.precision > n->len)
 		n->zeros = d->format.precision - n->len;
-	total = n->len + n->zeros
-		+ (n->sign != 0) + n->prefix_len;
+	total = n->len + n->zeros + (n->sign != 0) + n->prefix_len;
 	n->spaces = calculate_width(d->format.width, total);
 	if (d->format.zero)
 	{

@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   dispatch.c                                         :+:      :+:    :+:   */
+/*   dispatch_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 03:21:25 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:05:06 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 00:51:41 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "dispatcher.h"
-#include "printers.h"
+#include "dispatcher_bonus.h"
+#include "printers_bonus.h"
 
 int	dispatch(t_data *d)
 {

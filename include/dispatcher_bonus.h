@@ -1,25 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_percent.c                                    :+:      :+:    :+:   */
+/*   dispatcher_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mleitao <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/17 17:33:54 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:07:33 by mleitao          ###   ########.fr       */
+/*   Created: 2026/04/04 03:20:27 by mleitao           #+#    #+#             */
+/*   Updated: 2026/05/02 00:46:20 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printers.h"
-#include "utils.h"
+#ifndef DISPATCHER_BONUS_H
+# define DISPATCHER_BONUS_H
 
-int	print_percent(t_data *d)
-{
-	int	chars_written;
+# include "core_bonus.h"
 
-	chars_written = putnchar('%', 1);
-	if (chars_written < 0)
-		return (-1);
-	d->chars_written += chars_written;
-	return (0);
-}
+int	dispatch(t_data *d);
+
+#endif

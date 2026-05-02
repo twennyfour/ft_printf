@@ -1,42 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_format.c                                     :+:      :+:    :+:   */
+/*   print_s_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/30 17:45:38 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:05:27 by mleitao          ###   ########.fr       */
+/*   Created: 2026/03/31 02:13:27 by mleitao           #+#    #+#             */
+/*   Updated: 2026/05/02 01:02:39 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "printers_bonus.h"
 #include "utils.h"
 
-static void	reset_format(t_data *d)
+int	print_s(t_data *d, char *str)
 {
-	ft_bzero(&d->format, sizeof(d->format));
-	d->format.precision = -1;
-}
+	int	len;
 
-int	parse_format(t_data *d)
-{
-	const char	*start;
-
-	start = d->fmt++;
-	reset_format(d);
-	set_flags(d);
-	set_width(d);
-	if (*d->fmt == '.')
-	{
-		d->fmt++;
-		set_precision(d);
-	}
-	if (set_specifier(d))
-	{
-		d->fmt = start;
+	if (!str)
+		str = "(null)";
+	len = ft_strlen(str);
+	if (d->format.precision >= 0 && d->format.precision < len)
+		len = d->format.precision;
+	if (!d->format.minus)
+		if (apply_width(d, len) < 0)
+			return (-1);
+	if (putnstr(str, len) < 0)
 		return (-1);
-	}
-	normalize_format(d);
+	d->chars_written += len;
+	if (d->format.minus)
+		if (apply_width(d, len) < 0)
+			return (-1);
 	return (0);
 }

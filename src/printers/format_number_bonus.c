@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   format_number.c                                    :+:      :+:    :+:   */
+/*   format_number_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/02 23:49:35 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:06:02 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 00:52:08 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "printers_bonus.h"
 #include "utils.h"
-#include "printers.h"
 
 int	print_sign(t_data *d, t_numdata *n)
 {

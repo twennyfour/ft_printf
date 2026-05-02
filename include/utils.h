@@ -6,7 +6,7 @@
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 18:39:02 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/03 00:49:37 by mleitao          ###   ########.fr       */
+/*   Updated: 2026/05/02 00:44:10 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 # define UTILS_H
 
 # include <unistd.h>
-
-# define FD 1
 
 /* memory */
 void	*ft_calloc(size_t nmemb, size_t size);

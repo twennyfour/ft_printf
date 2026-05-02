@@ -1,20 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   dispatcher.h                                       :+:      :+:    :+:   */
+/*   core_bonus.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/04/04 03:20:27 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:04:16 by mleitao          ###   ########.fr       */
+/*   Created: 2026/04/01 23:32:20 by mleitao           #+#    #+#             */
+/*   Updated: 2026/05/02 00:46:38 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef DISPATCHER_H
-# define DISPATCHER_H
+#ifndef CORE_BONUS_H
+# define CORE_BONUS_H
 
-# include "core.h"
+# include <stdarg.h>
 
-int	dispatch(t_data *d);
+# define SPECIFIERS "cspdiuxX%"
+# define FLAGS "-0# +"
+
+typedef struct s_format
+{
+	int			minus;
+	int			zero;
+	int			hash;
+	int			plus;
+	int			space;
+	long		width;
+	long		precision;
+	char		spec;
+}				t_format;
+
+typedef struct s_data
+{
+	int			chars_written;
+	const char	*fmt;
+	va_list		args;
+	t_format	format;
+}				t_data;
 
 #endif

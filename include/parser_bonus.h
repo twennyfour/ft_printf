@@ -1,28 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_c.c                                          :+:      :+:    :+:   */
+/*   parser_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mleitao <mleitao@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/31 01:38:40 by mleitao           #+#    #+#             */
-/*   Updated: 2026/04/30 15:06:37 by mleitao          ###   ########.fr       */
+/*   Created: 2026/03/30 18:24:06 by mleitao           #+#    #+#             */
+/*   Updated: 2026/05/02 00:46:59 by mleitao          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printers.h"
-#include "utils.h"
+#ifndef PARSER_BONUS_H
+# define PARSER_BONUS_H
 
-int	print_c(t_data *d, char c)
-{
-	if (!d->format.minus)
-		if (apply_width(d, 1) < 0)
-			return (-1);
-	if (putnchar(c, 1) != 1)
-		return (-1);
-	d->chars_written++;
-	if (d->format.minus)
-		if (apply_width(d, 1) < 0)
-			return (-1);
-	return (0);
-}
+# include "core_bonus.h"
+
+int		parse_format(t_data *d);
+
+/* parser utils */
+void	set_flags(t_data *d);
+void	set_width(t_data *d);
+void	set_precision(t_data *d);
+int		set_specifier(t_data *d);
+void	normalize_format(t_data *d);
+
+#endif
